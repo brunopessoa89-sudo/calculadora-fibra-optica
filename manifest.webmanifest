@@ -1,7 +1,7 @@
 {
-  "name": "Calculadora de Fibra Óptica 12 a 288 FO",
-  "short_name": "Fibra 12–288",
-  "description": "Identifique tubo, posição e cores de fibras ópticas em cabos 12, 24, 36, 48, 72, 96, 144 e 288 FO, nos padrões ABNT / ANATEL e TIA/EIA-598.",
+  "name": "Calculadora de Fibra Óptica 6 a 288 FO",
+  "short_name": "Fibra 6–288",
+  "description": "Identifique tubo, posição e cores de fibras ópticas em cabos 6, 12, 24, 36, 48, 72, 96, 120, 144, 216 e 288 FO, nos padrões ABNT / ANATEL e TIA/EIA-598.",
   "lang": "pt-BR",
   "start_url": "./index.html",
   "scope": "./",

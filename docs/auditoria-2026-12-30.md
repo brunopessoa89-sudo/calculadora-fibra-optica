@@ -37,3 +37,12 @@ Ferramenta correta, coerente e bem acabada para campo. **Nenhum P0** (nenhum err
 ## Limites desta auditoria
 
 Auditoria estática + execução da lógica e renderização simulada; não executada no Galaxy do autor nem em navegador visual real. Tabelas de construção/cor seguem as fontes citadas no README e a tabela de campo do autor; conferência física final é sempre no cabo real e na ficha do fabricante/lote. Contagens/construções de fabricantes variam por linha e encomenda.
+
+## Correções aplicadas — 30 de dezembro de 2026 (P1 + P2 aprovados pelo autor)
+
+- **P1 cobertura:** acrescentados **6 FO** (3×2 ABNT / 1×6 tubo único), **120 FO** (10×12) e **216 FO** (18×12; no TIA/EIA-598 tubos 13–18 com traço/anel e filtro de traço na busca por cores). Ordem crescente: 6, 12, 24, 36, 48, 72, 96, 120, 144, 216, 288 FO.
+- **P1 microcabo:** variantes **96 FO = 4×24** e **144 FO = 6×24** (Lightera CFOA-DMD-S, fibras 13–24 com anel/listra) como seletor ao lado do clássico 8×12/12×12; **tubos de enchimento** declarados nas notas (Intelbras DMD 48 = 4+8, 72 = 6+6, 144 = 12+0). Salvos antigos de 96/144 migram para a construção clássica; links diretos antigos continuam aceitos.
+- **P2 referência:** notas por família de cabo (AS/ASU, DD, DDR/ARD, DE, drop, interno, microcabo) e cartões didáticos sem cálculo — drop 1 FO, submarino em pares, interno tight (subunidades numeradas), OPGW e ribbon/rollable (até 864 FO no Brasil) — na aba Tabela mestra.
+- **P2 repositório:** descrição/topics e licença não alterados nesta rota (licença continua a definir pelo autor, não inventada).
+- **Verificação:** oráculo independente com **7.020 verificações, 0 erros** (11 cabos × construções × 2 padrões: tubo, posição, inversa, cores e marcadores), 432 renderizações simuladas sem `undefined`/`NaN`, links diretos novos/antigos/inválidos e migração de salvos testados; larguras de botão calculadas ≥44px de 320px ao PC (11 botões: grade 4 colunas no celular, 11 em linha no PC).
+- **Pendentes:** validação no Galaxy do autor (layout/toque/instalação/offline) e confirmação do link público atualizado após o deploy do Pages; capturas de tela no README após essa validação.

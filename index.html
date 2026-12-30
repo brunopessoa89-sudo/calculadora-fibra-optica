@@ -8,14 +8,14 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9edf1">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101418">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Calculadora de Fibra Óptica 12 a 288 FO">
-<meta property="og:description" content="Identifique tubo, posição e cores de fibras ópticas em cabos 12, 24, 36, 48, 72, 96, 144 e 288 FO, nos padrões ABNT / ANATEL e TIA/EIA-598. Grátis, sem conta, funciona offline.">
+<meta property="og:title" content="Calculadora de Fibra Óptica 6 a 288 FO">
+<meta property="og:description" content="Identifique tubo, posição e cores de fibras ópticas em cabos 6, 12, 24, 36, 48, 72, 96, 120, 144, 216 e 288 FO, nos padrões ABNT / ANATEL e TIA/EIA-598. Grátis, sem conta, funciona offline.">
 <meta property="og:url" content="https://brunopessoa89-sudo.github.io/calculadora-fibra-optica/">
 <meta property="og:image" content="https://brunopessoa89-sudo.github.io/calculadora-fibra-optica/icon-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://brunopessoa89-sudo.github.io/calculadora-fibra-optica/">
-<title>Calculadora de Fibra Óptica 12 a 288 FO — Versão Pública</title>
-<meta name="description" content="Identifique tubo, posição e cores de fibras ópticas em cabos 12, 24, 36, 48, 72, 96, 144 e 288 FO, com construções por fabricante nos cabos 12, 24 e 36 FO, nos padrões ABNT / ANATEL e TIA/EIA-598. Grátis, sem conta.">
+<title>Calculadora de Fibra Óptica 6 a 288 FO — Versão Pública</title>
+<meta name="description" content="Identifique tubo, posição e cores de fibras ópticas em cabos 6, 12, 24, 36, 48, 72, 96, 120, 144, 216 e 288 FO, com construções por fabricante nos cabos 6, 12, 24, 36, 96 e 144 FO, nos padrões ABNT / ANATEL e TIA/EIA-598. Grátis, sem conta.">
 <style>
 :root{
   color-scheme:light dark;
@@ -42,7 +42,7 @@ button:disabled{cursor:default;opacity:.4}
 h1{font-size:21px;margin:14px 0 2px;line-height:1.25}
 .sub{margin:0;color:var(--dim);font-size:14px}
 .cables{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
-@media(min-width:1024px){.cables{grid-template-columns:repeat(8,1fr)}}
+@media(min-width:1024px){.cables{grid-template-columns:repeat(11,1fr)}.cablebtn{padding:12px 8px}.cablebtn .big{font-size:19px}.cablebtn .det{font-size:11.5px}}
 .cablebtn{text-align:left;border-radius:var(--radius);padding:14px;min-width:0;min-height:56px;background:var(--surface);color:var(--dim);border:2px solid var(--border)}
 .cablebtn .big{display:block;font-size:clamp(15px,4.6vw,30px);font-weight:900;line-height:1;letter-spacing:-.5px;white-space:nowrap}
 .cablebtn .det{display:block;margin-top:5px;font-size:13px;font-weight:600}
@@ -190,6 +190,11 @@ table.master tr.sel th,table.master tr.sel td{background:var(--surface-alt)}
   .cabo-top .diagram{margin-top:0}
   .cabo-top .card{margin-top:0}
 }
+.refcards{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+@media(min-width:560px){.refcards{grid-template-columns:1fr 1fr}}
+.refcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+.refcard p{margin:6px 0 0;font-size:14px;color:var(--dim)}
+.refcard strong{color:var(--text)}
 @media print{
   .toprow,.cables,.patterns,.tabs,.modes,footer,.verbtn,.result-actions,.resetbtn{display:none!important}
   body{background:#fff;color:#000} main{max-width:none}
@@ -214,16 +219,19 @@ table.master tr.sel th,table.master tr.sel td{background:var(--surface-alt)}
   <p class="sr-only" role="status" aria-live="polite" id="liveRegion"></p>
   <div id="view"></div>
   <footer>
-    <p><strong>Como usar em campo:</strong> escolha o cabo (12, 24, 36, 48, 72, 96, 144 ou 288 FO), nos cabos 12, 24 e 36 FO confira a construção no cabo/fabricante, e o padrão de cores (ABNT / ANATEL ou TIA/EIA-598), busque a fibra e confira o tubo e a posição. No ABNT / ANATEL, localize primeiro o tubo piloto (Verde) e, quando houver, o direcional (Amarelo), contando os tubos Branco a partir do piloto, no sentido do direcional.</p>
-    <p>Histórico e favoritos ficam salvos só neste navegador, separados por cabo (e, nos cabos 12, 24 e 36 FO, por construção). Use “Reiniciar / limpar dados locais” para apagar tudo e voltar ao início.</p>
+    <p><strong>Como usar em campo:</strong> escolha o cabo (6, 12, 24, 36, 48, 72, 96, 120, 144, 216 ou 288 FO), nos cabos 6, 12, 24, 36, 96 e 144 FO confira a construção no cabo/fabricante, e o padrão de cores (ABNT / ANATEL ou TIA/EIA-598), busque a fibra e confira o tubo e a posição. No ABNT / ANATEL, localize primeiro o tubo piloto (Verde) e, quando houver, o direcional (Amarelo), contando os tubos Branco a partir do piloto, no sentido do direcional.</p>
+    <p>Histórico e favoritos ficam salvos só neste navegador, separados por cabo (e, nos cabos com seletor de construção, por construção). Use “Reiniciar / limpar dados locais” para apagar tudo e voltar ao início.</p>
   </footer>
 </main>
 <script>
 "use strict";
-/* Cabos 12, 24, 36, 48, 72, 96, 144 e 288 FO. Construção por fabricante
-   nos cabos 12 (1x12 campo / 6x2 ABNT), 24 (4x6 ABNT / 1x24 tubo central /
-   2x12) e 36 (6x6 ABNT / 3x12 internacional); 48=4x12, 72=6x12, 96=8x12,
-   144=12x12, 288=24x12. Dois padrões adotados das tabelas de Bruno:
+/* Cabos 6, 12, 24, 36, 48, 72, 96, 120, 144, 216 e 288 FO. Construção
+   por fabricante nos cabos 6 (3x2 ABNT / 1x6 tubo único), 12 (1x12 campo /
+   6x2 ABNT), 24 (4x6 ABNT / 1x24 tubo central / 2x12), 36 (6x6 ABNT /
+   3x12 internacional), 96 (8x12 clássico / 4x24 microcabo) e 144
+   (12x12 clássico / 6x24 microcabo); 48=4x12, 72=6x12, 120=10x12,
+   216=18x12, 288=24x12. Microcabo 24/tubo: Lightera CFOA-DMD-S;
+   tubos de enchimento declarados nas notas (Intelbras DMD). Dois padrões adotados das tabelas de Bruno:
    abnt = "ABNT / ANATEL" (fibras na sequência brasileira do Ato ANATEL
    nº 957/2018; tubos loose 1 Verde piloto, 2 Amarelo direcional, demais
    Branco — coincide com o antigo piloto/direcional Telebrás, por isso
@@ -242,9 +250,9 @@ var TIA=["Azul","Laranja","Verde","Marrom","Cinza","Branco","Vermelho","Preto","
 var PATTERNS=["abnt","tia"];
 function seqFor(p){return p==="tia"?TIA:ABNT;}
 function isColoredPattern(p){return p==="tia";}
-var CABLES=[12,24,36,48,72,96,144,288];
-var CONSTRUCTIONS={12:["1x12","6x2"],24:["4x6","1x24","2x12"],36:["6x6","3x12"]};
-var constructions={12:"1x12",24:"4x6",36:"6x6"};
+var CABLES=[6,12,24,36,48,72,96,120,144,216,288];
+var CONSTRUCTIONS={6:["3x2","1x6"],12:["1x12","6x2"],24:["4x6","1x24","2x12"],36:["6x6","3x12"],96:["8x12","4x24"],144:["12x12","6x24"]};
+var constructions={6:"3x2",12:"1x12",24:"4x6",36:"6x6",96:"8x12",144:"12x12"};
 function constructionOf(cable){return CONSTRUCTIONS[cable]?constructions[cable]:null;}
 function fibersPerTube(cable){var c=constructionOf(cable);return c?Number(c.split("x")[1]):12;}
 function totalTubes(cable){var c=constructionOf(cable);return c?Number(c.split("x")[0]):cable/12;}
@@ -305,7 +313,7 @@ function loadSaved(){
     var d=JSON.parse(raw),out=emptySaved();
     Object.keys(out).forEach(function(k){
       var c=Number(k.split("-")[0]);
-      var s=d&&(d[k]||(k==="36-3x12"?d["36"]:k==="12-1x12"?d["12"]:null));
+      var s=d&&(d[k]||(k==="36-3x12"?d["36"]:k==="12-1x12"?d["12"]:k==="96-8x12"?d["96"]:k==="144-12x12"?d["144"]:null));
       if(s){
         if(Array.isArray(s.favorites))out[k].favorites=s.favorites.filter(function(n){return Number.isInteger(n)&&n>=1&&n<=c;});
         if(Array.isArray(s.history))out[k].history=s.history.filter(function(h){return h&&Number.isInteger(h.fiber)&&h.fiber>=1&&h.fiber<=c;});
@@ -318,7 +326,7 @@ function persist(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state.saved
 var state;
 function freshState(saved){
   return {cable:288,constructions:constructions,pattern:"abnt",tab:"identificar",mode:"numero",
-    selected:{12:1,24:1,36:1,48:1,72:1,96:1,144:1,288:215},selectedTube:{12:1,24:1,36:1,48:1,72:1,96:1,144:1,288:18},isExample:true,
+    selected:{6:1,12:1,24:1,36:1,48:1,72:1,96:1,120:1,144:1,216:1,288:215},selectedTube:{6:1,12:1,24:1,36:1,48:1,72:1,96:1,120:1,144:1,216:1,288:18},isExample:true,
     numberInput:"",inputError:"",tubeSel:18,posSel:11,
     colorTube:"",colorFiber:"",colorMarker:"qualquer",saved:saved||emptySaved(),resetArmed:false,
     clearArmed:false,showAllColors:false,copied:false};
@@ -349,14 +357,17 @@ function persistWork(){
   try{localStorage.setItem(STATE_KEY,JSON.stringify({cable:state.cable,constructions:constructions,pattern:state.pattern,tab:state.tab,mode:state.mode,selected:state.selected,tubeSel:state.tubeSel,posSel:state.posSel}));}catch(e){}
 }
 function applyHash(st){
-  var m=/^#(12|24|36|48|72|96|144|288)(?:-(\dx\d{1,2}))?(?:-(abnt|atual|tia|antigo))?-(\d{1,3})$/.exec(location.hash||"");
+  var m=/^#(6|12|24|36|48|72|96|120|144|216|288)(?:-(\d{1,2}x\d{1,2}))?(?:-(abnt|atual|tia|antigo))?-(\d{1,3})$/.exec(location.hash||"");
   if(!m)return false;
   var cable=Number(m[1]),fiber=Number(m[4]);
   if(fiber<1||fiber>cable)return false;
   if(m[2]&&(!CONSTRUCTIONS[cable]||CONSTRUCTIONS[cable].indexOf(m[2])<0))return false;
   if(m[2])constructions[cable]=m[2];
+  else if(cable===6)constructions[6]="3x2";
   else if(cable===12)constructions[12]="1x12";
   else if(cable===24)constructions[24]="4x6";
+  else if(cable===96)constructions[96]="8x12";
+  else if(cable===144)constructions[144]="12x12";
   st.constructions=constructions;
   if(m[3])st.pattern=(m[3]==="atual"||m[3]==="antigo")?"abnt":m[3];
   st.cable=cable;st.selected[cable]=fiber;st.selectedTube[cable]=fiberInfo(fiber,cable).tube;
@@ -410,9 +421,12 @@ function renderHeader(){
     ?"Coroa interna: tubos 01–09 (fibras 001–108) · Coroa externa: tubos 10–24 (fibras 109–288)"
     :(totalTubes(cable)===1?"Tubo 01 (fibras 001–"+pad(cable,3)+")":"Tubos 01–"+pad(totalTubes(cable))+" (fibras 001–"+pad(cable,3)+")")+" · "+(state.pattern==="tia"?"sequência internacional TIA/EIA-598 nos tubos e nas fibras":"ABNT / ANATEL: fibras na sequência brasileira e tubos piloto (Verde) / direcional (Amarelo) / Branco");
   var consNotes={
+    6:"Depende do cabo/fabricante: nas linhas ABNT multitubo o 6 FO é <strong>3×2</strong> (unidades de 2 fibras); em drop/ASU de tubo único é <strong>1×6</strong>. Confira no cabo real antes de identificar.",
     12:"Depende do cabo/fabricante: <strong>1×12</strong> é a construção de campo/drop e tubo único; nas linhas ABNT multitubo (Furukawa/Lightera, Prysmian Brasil) o 12 FO vem em <strong>6×2</strong> (unidades de 2 fibras). Confira no cabo real antes de identificar.",
     24:"Depende do fabricante: nas linhas ABNT multitubo o 24 FO é <strong>4×6</strong>; em tubo central único/ASU (ex.: Lightera CFOA-AS-RA) é <strong>1×24</strong>, com as cores 13–24 repetidas com anel/listra; também existe <strong>2×12</strong>. Confira a construção no cabo real antes de identificar.",
-    36:"Depende do fabricante: nas linhas ABNT CFOA/CFOI da <strong>Furukawa/Lightera</strong> e da <strong>Prysmian Brasil</strong>, o 36 FO é <strong>6×6</strong>; nas linhas internacionais loose tube da <strong>CommScope</strong> e da <strong>Belden</strong>, é <strong>3×12</strong>. Confira a construção no cabo real antes de identificar."
+    36:"Depende do fabricante: nas linhas ABNT CFOA/CFOI da <strong>Furukawa/Lightera</strong> e da <strong>Prysmian Brasil</strong>, o 36 FO é <strong>6×6</strong>; nas linhas internacionais loose tube da <strong>CommScope</strong> e da <strong>Belden</strong>, é <strong>3×12</strong>. Confira a construção no cabo real antes de identificar.",
+    96:"Depende do tipo de cabo: no multitubo clássico (duto/espinado/autossustentado) o 96 FO é <strong>8×12</strong>; no <strong>microcabo soprado</strong> (ex.: Lightera CFOA-DMD-S) é <strong>4×24</strong>, com as fibras 13–24 de cada tubo repetindo as cores 1–12 com anel/listra. Microcabos podem trazer <strong>tubos de enchimento</strong> sem fibra (ex.: Intelbras DMD 48 FO = 4 tubos com fibra + 8 de enchimento; 72 FO = 6 + 6) — tubo de enchimento não entra na contagem. Confira a construção no cabo real antes de identificar.",
+    144:"Depende do tipo de cabo: no multitubo clássico o 144 FO é <strong>12×12</strong>; no <strong>microcabo soprado</strong> (ex.: Lightera CFOA-DMD-S) é <strong>6×24</strong>, com as fibras 13–24 de cada tubo repetindo as cores 1–12 com anel/listra. Há também microcabo 144 FO em 12×12 sem tubo de enchimento (ex.: Intelbras DMD). Confira a construção no cabo real antes de identificar."
   };
   document.getElementById("constructionSel").innerHTML=!CONSTRUCTIONS[cable]?"":'<div class="construction"><strong>Construção do cabo '+cable+' FO</strong><div class="patterns" role="group" aria-label="Construção do cabo '+cable+' FO" style="grid-template-columns:repeat('+CONSTRUCTIONS[cable].length+',1fr)">'+
     CONSTRUCTIONS[cable].map(function(k){
@@ -441,7 +455,7 @@ function searchCard(){
   var body="";
   if(state.mode==="numero"){
     body='<form id="numForm"><label for="fiberNumber">Número da fibra (1 a '+cable+") — cabo "+cable+' FO</label>'+
-      '<div class="row"><input type="text" id="fiberNumber" inputmode="numeric" autocomplete="off" placeholder="'+({12:"Ex.: 7",24:"Ex.: 13",36:"Ex.: 25",48:"Ex.: 25",72:"Ex.: 37",96:"Ex.: 49",144:"Ex.: 13",288:"Ex.: 215"})[cable]+'" value="'+escAttr(state.numberInput)+'">'+
+      '<div class="row"><input type="text" id="fiberNumber" inputmode="numeric" autocomplete="off" placeholder="'+({6:"Ex.: 5",12:"Ex.: 7",24:"Ex.: 13",36:"Ex.: 25",48:"Ex.: 25",72:"Ex.: 37",96:"Ex.: 49",120:"Ex.: 61",144:"Ex.: 13",216:"Ex.: 109",288:"Ex.: 215"})[cable]+'" value="'+escAttr(state.numberInput)+'">'+
       '<button type="submit" class="primary">Buscar</button></div>'+
       (state.inputError?'<p class="error" role="alert">'+state.inputError+"</p>":"")+"</form>";
   }else if(state.mode==="tubo"){
@@ -452,7 +466,7 @@ function searchCard(){
       '<div><label for="posSel">Posição no tubo (1–'+fibersPerTube(cable)+')</label><select id="posSel">'+posOpts+'</select></div></div>'+
       '<button type="submit" class="primary wide">Identificar fibra '+((state.tubeSel-1)*fibersPerTube(cable)+state.posSel)+"</button></form>";
   }else{
-    var tubeColors=isColoredPattern(pattern)?seqFor(pattern).slice(0,totalTubes(cable)):["Verde","Amarelo","Branco"].slice(0,Math.min(3,totalTubes(cable)));
+    var tubeColors=isColoredPattern(pattern)?seqFor(pattern).slice(0,Math.min(12,totalTubes(cable))):["Verde","Amarelo","Branco"].slice(0,Math.min(3,totalTubes(cable)));
     var fiberColors=seqFor(pattern).slice(0,Math.min(fibersPerTube(cable),12));
     body='<p class="small dim" style="margin:0">Busca no padrão <strong style="color:var(--text)">'+patternLabel(pattern)+"</strong>. Escolha a cor do tubo, a da fibra, ou as duas.</p>"+
       '<div class="grid2" style="margin-top:12px"><div><label for="colorTube">Cor do tubo</label><div class="withsw">'+
@@ -465,10 +479,10 @@ function searchCard(){
       '<select id="colorFiber"><option value="">Qualquer fibra</option>'+fiberColors.map(function(c,i){
         return '<option value="'+c+'"'+(c===state.colorFiber?" selected":"")+">"+c+" ("+(i+1)+(fibersPerTube(cable)>12?"/"+(i+13):"")+"ª posição)</option>";
       }).join("")+"</select></div></div></div>";
-    if(isColoredPattern(pattern)&&cable!==288)body+='<p class="small dim">No cabo '+cable+" FO "+(totalTubes(cable)===1?"é só o tubo 01":"são só os tubos 01–"+pad(totalTubes(cable)))+", sem traço/anel.</p>";
-    if(isColoredPattern(pattern)&&cable===288){
+    if(isColoredPattern(pattern)&&totalTubes(cable)<=12)body+='<p class="small dim">No cabo '+cable+" FO "+(totalTubes(cable)===1?"é só o tubo 01":"são só os tubos 01–"+pad(totalTubes(cable)))+", sem traço/anel.</p>";
+    if(isColoredPattern(pattern)&&totalTubes(cable)>12){
       body+='<div style="margin-top:12px"><label for="colorMarker">Traço/anel do tubo</label><select id="colorMarker">'+
-        [["qualquer","Com ou sem traço (grupos 1 e 2)"],["sem","Sem traço — grupo de cores 1 (tubos 01–12)"],["com","Com traço/anel — grupo de cores 2 (tubos 13–24)"]].map(function(o){
+        [["qualquer","Com ou sem traço (grupos 1 e 2)"],["sem","Sem traço — grupo de cores 1 (tubos 01–12)"],["com","Com traço/anel — grupo de cores 2 (tubos 13–"+pad(totalTubes(cable))+")"]].map(function(o){
           return '<option value="'+o[0]+'"'+(o[0]===state.colorMarker?" selected":"")+">"+o[1]+"</option>";
         }).join("")+"</select></div>";
     }
@@ -528,7 +542,7 @@ function resultCard(){
         ?'<div><dt>Grupo de cores TIA</dt><dd>Grupo '+td.colorGroup+" ("+(td.colorGroup===1?"sem traço":"com traço/anel")+")</dd></div>"
         :'<div><dt>Tubo ABNT / ANATEL</dt><dd>'+td.abntName+"</dd></div>");
   }else{
-    facts+='<div><dt>Posição no cabo</dt><dd>Tubo '+td.tube+" de "+totalTubes(cable)+'</dd></div><div><dt>Traço/anel</dt><dd>Sem traço'+(totalTubes(cable)===1?" (tubo único)":" (tubos 01–"+pad(totalTubes(cable))+")")+"</dd></div>";
+    facts+='<div><dt>Posição no cabo</dt><dd>Tubo '+td.tube+" de "+totalTubes(cable)+'</dd></div><div><dt>Traço/anel</dt><dd>'+(td.tiaMarker&&pattern==="tia"?"Com "+td.tiaMarker:"Sem traço"+(totalTubes(cable)===1?" (tubo único)":" (tubos 01–"+pad(Math.min(12,totalTubes(cable)))+")"))+"</dd></div>";
   }
   var patCards=order.map(function(p){
     return '<div class="patcard'+(p===pattern?" active":"")+'"><p class="small bold" style="margin:0">'+patternLabel(p)+"</p>"+
@@ -570,7 +584,7 @@ function diagramHtml(){
     var idx=cable!==288?tube-1:(inner?tube-1:tube-10);
     var count=cable!==288?totalTubes(cable):(inner?9:15);
     var angle=(idx/count)*2*Math.PI-Math.PI/2;
-    var radius=totalTubes(cable)===1?0:(cable===288?(inner?21:38.5):(totalTubes(cable)<=6?29:34));
+    var radius=totalTubes(cable)===1?0:(cable===288?(inner?21:38.5):(totalTubes(cable)<=6?29:(totalTubes(cable)>12?38.5:34)));
     var x=50+radius*Math.cos(angle),y=50+radius*Math.sin(angle);
     var td=tubeInfo(tube,cable),base=tubeBase(td,pattern);
     var marker=tubeMarker(td,pattern);
@@ -582,7 +596,7 @@ function diagramHtml(){
     var label=cable===288
       ?"Tubo "+pad(tube)+" do cabo 288 FO, "+tubeColorName(td,pattern)+", coroa "+td.crown+", fibras "+pad(td.rangeStart,3)+" a "+pad(td.rangeEnd,3)
       :"Tubo "+pad(tube)+" do cabo "+cable+" FO, "+tubeColorName(td,pattern)+", tubo "+tube+" de "+totalTubes(cable)+", fibras "+pad(td.rangeStart,3)+" a "+pad(td.rangeEnd,3);
-    btns+='<button type="button" class="tubebtn mono'+(hasMarker&&tube!==sel?" dashed":"")+'" data-action="tube" data-tube="'+tube+'" aria-pressed="'+(tube===sel)+'" aria-label="'+label+'" title="Tubo '+pad(tube)+" · "+tubeColorName(td,pattern)+'" style="left:'+x.toFixed(2)+"%;top:"+y.toFixed(2)+"%;width:"+(cable===288?15.5:({1:34,2:27,3:27,4:24,6:22,8:20,12:17})[totalTubes(cable)]||17)+"%;background:"+COLOR_HEX[base]+";color:"+textOn(base)+'">'+mk+(pattern==="abnt"&&(td.abntRole.indexOf("piloto")===0||td.abntRole.indexOf("direcional")===0)?'<span class="pd" aria-hidden="true">'+(td.abntRole.indexOf("piloto")===0?"P":"D")+"</span>":"")+'<span class="num">'+pad(tube)+"</span></button>";
+    btns+='<button type="button" class="tubebtn mono'+(hasMarker&&tube!==sel?" dashed":"")+'" data-action="tube" data-tube="'+tube+'" aria-pressed="'+(tube===sel)+'" aria-label="'+label+'" title="Tubo '+pad(tube)+" · "+tubeColorName(td,pattern)+'" style="left:'+x.toFixed(2)+"%;top:"+y.toFixed(2)+"%;width:"+(cable===288?15.5:({1:34,2:27,3:27,4:24,5:22,6:22,8:20,10:18,12:17,18:15.5})[totalTubes(cable)]||15.5)+"%;background:"+COLOR_HEX[base]+";color:"+textOn(base)+'">'+mk+(pattern==="abnt"&&(td.abntRole.indexOf("piloto")===0||td.abntRole.indexOf("direcional")===0)?'<span class="pd" aria-hidden="true">'+(td.abntRole.indexOf("piloto")===0?"P":"D")+"</span>":"")+'<span class="num">'+pad(tube)+"</span></button>";
   }
   return '<div class="diagram"><div class="outer" aria-hidden="true"></div>'+
     (cable===288?'<div class="inner-ring" aria-hidden="true"></div>':"")+
@@ -603,7 +617,7 @@ function tubeDetailHtml(){
     '<span class="mono" style="font-size:20px;font-weight:900">Tubo '+pad(tube)+'</span><span class="bold">'+tubeColorName(td,pattern)+"</span></p>"+
     '<p class="small dim" style="margin:6px 0 0">Cabo '+cable+" FO · Fibras "+pad(td.rangeStart,3)+"–"+pad(td.rangeEnd,3)+" · "+
     (cable===288?"Coroa "+td.crown+" ("+td.crownPosition+"º de "+td.crownTotal+")"+(pattern==="tia"?" · Grupo de cores "+td.colorGroup+(td.colorGroup===1?" (sem traço)":" (com traço/anel)"):" · "+td.abntRole)
-                :"Tubo "+td.tube+" de "+totalTubes(cable)+" · sem traço/anel")+"</p>"+
+                :"Tubo "+td.tube+" de "+totalTubes(cable)+" · "+(pattern==="tia"&&td.tiaMarker?"com "+td.tiaMarker:"sem traço/anel"))+"</p>"+
     '<p class="small dim" style="margin:4px 0 0">ABNT / ANATEL: <strong style="color:var(--text)">'+td.abntName+"</strong> ("+td.abntRole+') · TIA/EIA-598: <strong style="color:var(--text)">'+td.tiaName+"</strong></p>"+
     '<div class="tubefibers">'+fibers+"</div></div>";
 }
@@ -628,7 +642,7 @@ function viewCabo(){
   var cable=state.cable,pattern=state.pattern;
   return "<section><h2>"+(cable===288?"Seção do cabo 288 FO — coroas 9 + 15":"Seção do cabo "+cable+" FO — "+totalTubes(cable)+(totalTubes(cable)===1?" tubo":" tubos"))+"</h2>"+
     '<p class="small dim" style="margin:0">Toque em um tubo. Cores no padrão '+patternLabel(pattern)+
-    (cable===288?(pattern==="tia"?"; anel tracejado = tubo com traço/anel (grupo de cores 2)":"; P = piloto e D = direcional de cada coroa"):"; "+(totalTubes(cable)===1?"tubo único, sem traço/anel":"tubos 01–"+pad(totalTubes(cable))+" sem traço/anel"))+
+    (cable===288?(pattern==="tia"?"; anel tracejado = tubo com traço/anel (grupo de cores 2)":"; P = piloto e D = direcional de cada coroa"):"; "+(totalTubes(cable)===1?"tubo único, sem traço/anel":(pattern==="tia"&&totalTubes(cable)>12?"anel tracejado = tubo com traço/anel (grupo de cores 2)":"tubos 01–"+pad(totalTubes(cable))+" sem traço/anel")))+
     ". Diagrama esquemático de contagem: confira o piloto e o direcional no cabo real.</p>"+
     '<div class="cabo-top"><div>'+diagramHtml()+(pattern==="abnt"?'<p class="small dim" style="text-align:center;margin:8px 0 0">'+(totalTubes(cable)===1?"P = piloto (Verde), único tubo do cabo — sem direcional nem tubo Branco.":"P = piloto (Verde) · D = direcional (Amarelo) · conte os tubos Branco a partir do P, no sentido do D ↻ (esquemático — confira no cabo real).")+"</p>":"")+"</div>"+tubeDetailHtml()+"</div>"+
     '<h2 style="margin-top:32px">Grade dos '+totalTubes(cable)+" tubos × "+fibersPerTube(cable)+" fibras — cabo "+cable+" FO</h2>"+
@@ -639,7 +653,7 @@ function observationsHtml(){
   var cable=state.cable,items;
   if(cable!==288){
     var tubes=totalTubes(cable);
-    var tiaTubeColors=TIA.slice(0,tubes).join(", ");
+    var tiaTubeColors=TIA.slice(0,Math.min(12,tubes)).join(", ");
     var abntText=tubes===1
       ?"tubo único 01 Verde (piloto), sem tubo direcional nem Branco."
       :(tubes===2
@@ -648,9 +662,9 @@ function observationsHtml(){
     var fpt=fibersPerTube(cable);
     var checks="fibra 1 = tubo 01, 1ª; fibra "+fpt+" = tubo 01, "+fpt+"ª"+(cable>fpt?"; fibra "+(fpt+1)+" = tubo 02, 1ª":"")+"; fibra "+cable+" = tubo "+pad(tubes)+", "+fpt+"ª.";
     items=[
-      "<strong>Construção:</strong> "+constructionLabel(cable)+" = "+cable+" FO."+(cable===12?" O 12 FO muda com o cabo/fabricante: <strong>1×12</strong> em campo/drop/tubo único; <strong>6×2</strong> nas linhas ABNT multitubo. Selecione acima a construção do seu cabo.":"")+(cable===24?" O 24 FO muda com o fabricante: <strong>4×6</strong> nas linhas ABNT multitubo; <strong>1×24</strong> em tubo central único/ASU, com cores 13–24 repetidas com anel/listra; também existe <strong>2×12</strong>. Selecione acima a construção do seu cabo.":"")+(cable===36?" O 36 FO muda com o fabricante: <strong>6×6</strong> nas linhas ABNT CFOA/CFOI da Furukawa/Lightera e da Prysmian Brasil; <strong>3×12</strong> nas linhas internacionais loose tube da CommScope e da Belden. Selecione acima a construção do seu cabo.":"")+((cable===48||cable===72||cable===96)?" Na regra ABNT multitubo, 48–288 FO usam unidades de 12 fibras por tubo.":""),
+      "<strong>Construção:</strong> "+constructionLabel(cable)+" = "+cable+" FO."+(cable===12?" O 12 FO muda com o cabo/fabricante: <strong>1×12</strong> em campo/drop/tubo único; <strong>6×2</strong> nas linhas ABNT multitubo. Selecione acima a construção do seu cabo.":"")+(cable===24?" O 24 FO muda com o fabricante: <strong>4×6</strong> nas linhas ABNT multitubo; <strong>1×24</strong> em tubo central único/ASU, com cores 13–24 repetidas com anel/listra; também existe <strong>2×12</strong>. Selecione acima a construção do seu cabo.":"")+(cable===6?" O 6 FO muda com o cabo/fabricante: <strong>3×2</strong> nas linhas ABNT multitubo; <strong>1×6</strong> em drop/ASU de tubo único. Selecione acima a construção do seu cabo.":"")+(cable===36?" O 36 FO muda com o fabricante: <strong>6×6</strong> nas linhas ABNT CFOA/CFOI da Furukawa/Lightera e da Prysmian Brasil; <strong>3×12</strong> nas linhas internacionais loose tube da CommScope e da Belden. Selecione acima a construção do seu cabo.":"")+(cable===96?" O 96 FO muda com o tipo de cabo: <strong>8×12</strong> no multitubo clássico; <strong>4×24</strong> no microcabo soprado (Lightera CFOA-DMD-S), fibras 13–24 com anel/listra. Tubos de enchimento de microcabo não entram na contagem. Selecione acima a construção do seu cabo.":"")+(cable===144?" O 144 FO muda com o tipo de cabo: <strong>12×12</strong> no multitubo clássico (e no microcabo Intelbras DMD, sem enchimento); <strong>6×24</strong> no microcabo soprado Lightera CFOA-DMD-S, fibras 13–24 com anel/listra. Selecione acima a construção do seu cabo.":"")+((cable===48||cable===72||cable===120||cable===216)?" Na regra ABNT multitubo, 48–288 FO usam unidades de 12 fibras por tubo.":""),
       "<strong>ABNT / ANATEL:</strong> fibras na sequência brasileira Verde, Amarelo, Branco, Azul, Vermelho, Violeta, Marrom, Rosa, Preto, Cinza, Laranja, Aqua (Ato ANATEL nº 957/2018); tubos loose: "+abntText+" É o mesmo piloto/direcional do antigo padrão Telebrás, unificado aqui sem duplicar.",
-      "<strong>TIA/EIA-598:</strong> sequência internacional Azul, Laranja, Verde, Marrom, Cinza, Branco, Vermelho, Preto, Amarelo, Violeta, Rosa, Aqua em fibras e tubos; "+(tubes===1?"tubo 01 na cor ":"tubos 01–"+pad(tubes)+" nas cores ")+tiaTubeColors+", sem traço/anel.",
+      "<strong>TIA/EIA-598:</strong> sequência internacional Azul, Laranja, Verde, Marrom, Cinza, Branco, Vermelho, Preto, Amarelo, Violeta, Rosa, Aqua em fibras e tubos; "+(tubes===1?"tubo 01 na cor ":"tubos 01–"+pad(Math.min(12,tubes))+" nas cores ")+tiaTubeColors+(tubes>12?", e tubos 13–"+pad(tubes)+" repetindo as cores com traço/anel.":", sem traço/anel."),
       "<strong>Fórmula:</strong> tubo = parte inteira de (N − 1) ÷ "+fpt+" + 1; posição = resto de (N − 1) ÷ "+fpt+" + 1. Conferências: "+checks
     ];
   }else{
@@ -678,6 +692,30 @@ function comparisonHtml(){
     '<div class="card" style="margin-top:0"><table class="compare"><caption>Fibras 1–12</caption><thead><tr><th scope="col">Fibra</th><th scope="col">ABNT / ANATEL</th><th scope="col">TIA/EIA-598</th></tr></thead><tbody>'+fiberRows+'</tbody></table></div>'+
     '<div class="card" style="margin-top:0"><table class="compare"><caption>Tubos loose 1–12</caption><thead><tr><th scope="col">Tubo</th><th scope="col">ABNT / ANATEL</th><th scope="col">TIA/EIA-598</th></tr></thead><tbody>'+tubeRows+'</tbody></table></div></div>';
 }
+
+function referenceHtml(){
+  var families=[
+    ["Aéreo autossustentado (AS/ASU)","Postes e vãos sem mensageiro separado (NBR 14160). Mesma identificação tubo/posição/cor do multitubo; ASU de tubo único aparece nos seletores 6, 12 e 24 FO."],
+    ["Espinado e duto (DD)","Dutos, subdutos e espinamento em cordoalha (NBR 14566). É a família-base da regra ABNT 2/6/12 fibras por tubo."],
+    ["Antirroedor (DDR/ARD) e enterrado (DE)","Proteção contra roedores e vala direta (NBR 14773/14774, NBR 14103). Capa e proteção não mudam tubo, posição nem cor."],
+    ["Drop / acesso FTTH","CTO até o assinante (NBR 15596), Fig.8 e compacto. Drop de 2–12 FO reforça a construção de tubo único; o de 1 FO é cartão de referência abaixo."],
+    ["Interno (CFOI)","Prédios e data centers (NBR 14771). O loose (UB) segue a mesma conta; o tight (EO) usa subunidades numeradas — referência abaixo, sem misturar com tubo loose."],
+    ["Microcabo soprado (DMD)","Microdutos e sopramento (NBR 16608). Variante 24 fibras/tubo nos cabos 96 e 144 FO; tubos de enchimento não entram na contagem."]
+  ];
+  var cards=[
+    ["Drop 1 FO — referência","Uma única fibra (geralmente G.657.A2, cor natural): não há tubo nem posição para calcular. Identificação é pelo cabo/porta da CTO. Por isso o 1 FO não entra no seletor de cabos."],
+    ["Submarino / subfluvial — referência","Conta-se em <strong>pares de fibras</strong> (sistemas que aterram no Brasil têm tipicamente 4, 6 ou 12 pares), com tubo metálico central e repetidores. Fora do modelo tubo × posição — nenhum cálculo aqui."],
+    ["Interno tight (CFOI-EO) — referência","Buffer apertado de 0,9 mm, 2–72 FO: núcleo único até 12 FO e <strong>subunidades numeradas</strong> acima disso (ex.: 24 = 4×6, 72 = 6×12). A conta é parecida, mas a identificação é por número da subunidade, não por tubo loose colorido — confira a ficha do fabricante."],
+    ["OPGW — referência","Cabo para-raios óptico de linhas de transmissão: fibras em tubo (plástico ou aço) dentro de coroas metálicas, frequentemente tubo único de até 24/48 fibras com anéis repetindo a sequência. Nicho de energia; sem diagrama de coroas de tubos aqui."],
+    ["Ribbon / rollable ribbon — referência","Fitas de 12 ou 24 fibras parcialmente unidas, fusão em massa; identificação por <strong>fita × posição</strong>. Já há 864 FO rollable ribbon implantado no Brasil entre data centers. Não misture com o 288 FO loose desta calculadora."]
+  ];
+  return '<h3 style="margin-top:24px">Famílias de cabo no Brasil — mesma conta, aplicação diferente</h3>'+
+    '<p class="small dim" style="margin:0">A identificação tubo/posição/cor não muda com a família; o que muda é onde o cabo é usado e, às vezes, a construção (seletor acima).</p>'+
+    '<div class="refcards">'+families.map(function(f){return '<div class="refcard"><strong>'+f[0]+'</strong><p>'+f[1]+'</p></div>';}).join("")+"</div>"+
+    '<h3 style="margin-top:24px">Cartões de referência — fora do cálculo tubo × posição</h3>'+
+    '<p class="small dim" style="margin:0">Referência didática declarada, sem cálculo: estes cabos não seguem o modelo de tubos loose desta calculadora.</p>'+
+    '<div class="refcards">'+cards.map(function(f){return '<div class="refcard"><strong>'+f[0]+'</strong><p>'+f[1]+'</p></div>';}).join("")+"</div>";
+}
 function viewTabela(){
   var cable=state.cable,pattern=state.pattern,selT=state.selectedTube[cable];
   var rows="",tube;
@@ -694,12 +732,12 @@ function viewTabela(){
   return "<section><h2>Tabela mestra — cabo "+cable+" FO ("+totalTubes(cable)+" tubos)</h2>"+
     '<p class="small dim" style="margin:0">'+(cable===288
       ?"Coroa física 9 + 15. No ABNT / ANATEL, piloto/direcional em cada coroa (01/02 e 10/11) e demais tubos Branco por contagem. No TIA/EIA-598, grupo de cores 12 + 12: os tubos 10, 11 e 12 já estão na coroa externa, mas ainda são do grupo 1 (sem traço)."
-      :constructionLabel(cable)+" = "+cable+" FO. "+(totalTubes(cable)===1?"No ABNT / ANATEL, o único tubo é o piloto Verde.":totalTubes(cable)===2?"No ABNT / ANATEL, piloto Verde e direcional Amarelo.":"No ABNT / ANATEL, piloto Verde, direcional Amarelo e demais tubos Branco por contagem a partir do piloto.")+" No TIA/EIA-598, tubos coloridos sem traço/anel neste cabo.")+"</p>"+
+      :constructionLabel(cable)+" = "+cable+" FO. "+(totalTubes(cable)===1?"No ABNT / ANATEL, o único tubo é o piloto Verde.":totalTubes(cable)===2?"No ABNT / ANATEL, piloto Verde e direcional Amarelo.":"No ABNT / ANATEL, piloto Verde, direcional Amarelo e demais tubos Branco por contagem a partir do piloto.")+(totalTubes(cable)>12?" No TIA/EIA-598, tubos 01–12 coloridos sem traço e 13–"+pad(totalTubes(cable))+" repetindo as cores com traço/anel.":" No TIA/EIA-598, tubos coloridos sem traço/anel neste cabo."))+"</p>"+
     '<p style="margin:12px 0 0"><button type="button" class="primary" data-action="print">Imprimir tabela mestra</button></p><table class="master"><caption>Tubos, faixas de fibras e cores nos dois padrões — cabo '+cable+' FO</caption><thead><tr><th scope="col">Tubo</th><th scope="col">Faixa e cores</th><th scope="col"><span class="sr-only">Ação</span></th></tr></thead><tbody>'+rows+"</tbody></table>"+
     '<h3 style="margin-top:24px">Cores das '+fibersPerTube(cable)+' fibras internas por posição</h3><div class="grid2" style="margin-top:8px">'+
     PATTERNS.map(function(p){
       return '<div class="card" style="margin-top:0"><p class="small bold" style="margin:0">'+patternLabel(p)+"</p>"+legend(p)+"</div>";
-    }).join("")+"</div>"+comparisonHtml()+observationsHtml()+"</section>";
+    }).join("")+"</div>"+comparisonHtml()+observationsHtml()+referenceHtml()+"</section>";
 }
 function savedRow(fiber,subtitle,action){
   var cable=state.cable,pattern=state.pattern;
@@ -863,7 +901,7 @@ document.addEventListener("click",function(e){
   if(e.target.closest&&e.target.closest("#resetBtn")){
     if(!state.resetArmed){state.resetArmed=true;renderHeader();setTimeout(function(){if(state.resetArmed){state.resetArmed=false;renderHeader();}},5000);return;}
     try{localStorage.removeItem(STORE_KEY);localStorage.removeItem(STATE_KEY);}catch(err){}
-    constructions={12:"1x12",24:"4x6",36:"6x6"};state=freshState(emptySaved());
+    constructions={6:"3x2",12:"1x12",24:"4x6",36:"6x6",96:"8x12",144:"12x12"};state=freshState(emptySaved());
     render();window.scrollTo(0,0);
   }
 });
