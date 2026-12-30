@@ -3,9 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="data:,">
-<title>Calculadora de Fibra Óptica 288/144 FO — Versão Pública</title>
-<meta name="description" content="Identifique tubo, posição e cores de fibras ópticas em cabos 288 FO (24 tubos × 12 fibras) e 144 FO (12 tubos × 12 fibras), nos padrões ABNT Atual/TIA-598 e ABNT Antigo (Telebrás). Grátis, sem conta.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9edf1">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101418">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de Fibra Óptica 12 a 288 FO">
+<meta property="og:description" content="Identifique tubo, posição e cores de fibras ópticas em cabos 12, 24, 36, 48, 72, 96, 144 e 288 FO, nos padrões ABNT / ANATEL e TIA/EIA-598. Grátis, sem conta, funciona offline.">
+<meta property="og:url" content="https://brunopessoa89-sudo.github.io/calculadora-fibra-optica/">
+<meta property="og:image" content="https://brunopessoa89-sudo.github.io/calculadora-fibra-optica/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://brunopessoa89-sudo.github.io/calculadora-fibra-optica/">
+<title>Calculadora de Fibra Óptica 12 a 288 FO — Versão Pública</title>
+<meta name="description" content="Identifique tubo, posição e cores de fibras ópticas em cabos 12, 24, 36, 48, 72, 96, 144 e 288 FO, com construções por fabricante nos cabos 12, 24 e 36 FO, nos padrões ABNT / ANATEL e TIA/EIA-598. Grátis, sem conta.">
 <style>
 :root{
   color-scheme:light dark;
@@ -20,7 +30,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
 main{max-width:760px;margin:0 auto;padding:16px 16px calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 button,select,input{font:inherit;color:inherit}
-button{cursor:pointer;min-height:40px}
+button{cursor:pointer;min-height:44px}
 button:disabled{cursor:default;opacity:.4}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .dim{color:var(--dim)} .small{font-size:13px} .bold{font-weight:700}
@@ -31,15 +41,20 @@ button:disabled{cursor:default;opacity:.4}
 .resetbtn.confirm{background:var(--danger);color:#fff;border-color:transparent}
 h1{font-size:21px;margin:14px 0 2px;line-height:1.25}
 .sub{margin:0;color:var(--dim);font-size:14px}
-.cables{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.cablebtn{text-align:left;border-radius:var(--radius);padding:14px;background:var(--surface);color:var(--dim);border:2px solid var(--border)}
-.cablebtn .big{display:block;font-size:30px;font-weight:900;line-height:1}
+.cables{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+@media(min-width:1024px){.cables{grid-template-columns:repeat(8,1fr)}}
+.cablebtn{text-align:left;border-radius:var(--radius);padding:14px;min-width:0;min-height:56px;background:var(--surface);color:var(--dim);border:2px solid var(--border)}
+.cablebtn .big{display:block;font-size:clamp(15px,4.6vw,30px);font-weight:900;line-height:1;letter-spacing:-.5px;white-space:nowrap}
 .cablebtn .det{display:block;margin-top:5px;font-size:13px;font-weight:600}
+@media(max-width:560px){.cables{gap:6px}.cablebtn{padding:10px 6px;min-height:56px}.cablebtn .big{font-size:clamp(13px,4.2vw,18px)}.cablebtn .det{font-size:10.5px;line-height:1.25}}
 .cablebtn[aria-pressed="true"]{background:var(--accent-strong);color:var(--on-accent);border-color:transparent}
 .struct{margin:12px 0 0;font-size:14px}
 .struct2{margin:2px 0 0;font-size:14px;color:var(--dim)}
-.patterns{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius);padding:4px;margin-top:12px}
-.patterns button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font-weight:600;font-size:14px;color:var(--dim)}
+.construction{margin-top:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px}
+.construction .patterns{margin-top:8px}
+.construction p{margin:8px 0 0;font-size:13px;color:var(--dim)}
+.patterns{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius);padding:4px;margin-top:12px}
+.patterns button{border:0;background:transparent;border-radius:10px;padding:10px 4px;font-weight:600;font-size:13px;line-height:1.25;color:var(--dim)}
 .patterns button[aria-pressed="true"]{background:var(--accent-strong);color:var(--on-accent)}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:12px}
 .tabs button{border:0;background:transparent;border-radius:10px;padding:10px 2px;font-weight:600;font-size:13px;color:var(--dim)}
@@ -67,7 +82,7 @@ input[type="text"]{font-size:20px}
 .withsw{display:flex;align-items:center;gap:8px;margin-top:6px}
 .withsw select{margin-top:0;flex:1;min-width:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface-alt);border-radius:999px;padding:6px 12px 6px 7px;font-weight:700;min-height:40px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface-alt);border-radius:999px;padding:6px 12px 6px 7px;font-weight:700;min-height:44px;min-width:44px}
 .chip[aria-pressed="true"]{background:var(--accent-strong);color:var(--on-accent);border-color:transparent}
 .grouphead{display:flex;align-items:center;gap:8px;font-size:14px;margin:14px 0 0;flex-wrap:wrap}
 .result-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
@@ -84,6 +99,7 @@ dl.facts dt{color:var(--dim);font-size:13px}
 dl.facts dd{margin:2px 0 0;font-weight:700}
 .patcards{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
 @media(min-width:560px){.patcards{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.patcards{grid-template-columns:repeat(2,1fr)}}
 .patcard{border:1px solid var(--border);border-radius:10px;padding:12px}
 .patcard.active{background:var(--surface-alt);border-color:var(--accent-strong);box-shadow:inset 0 0 0 1px var(--accent-strong)}
 .colorline{display:flex;align-items:center;gap:10px;margin-top:10px}
@@ -94,7 +110,7 @@ dl.facts dd{margin:2px 0 0;font-weight:700}
 .calc{border-top:1px solid var(--border);margin-top:16px;padding-top:12px}
 .calc ol{margin:6px 0 0;padding-left:22px;color:var(--dim);font-size:13px}
 .calc li{margin:3px 0}
-.diagram{position:relative;width:min(100%,430px);aspect-ratio:1;margin:14px auto 0}
+.diagram{position:relative;width:min(100%,520px);aspect-ratio:1;margin:14px auto 0}
 .diagram .outer{position:absolute;inset:0;border-radius:50%;border:4px solid var(--border);background:var(--surface)}
 .diagram .inner-ring{position:absolute;left:50%;top:50%;width:58%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed var(--dim)}
 .diagram .center{position:absolute;left:50%;top:50%;width:17%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--surface-alt);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;font-weight:600;color:var(--dim);padding:2px}
@@ -103,7 +119,7 @@ dl.facts dd{margin:2px 0 0;font-weight:700}
 .tubebtn .mk-preto{left:37%;width:26%;background:rgba(0,0,0,.85)}
 .tubebtn .mk-am{left:37%;width:13%;background:#facc15}
 .tubebtn .mk-br{left:50%;width:13%;background:#fff}
-.tubebtn .num{position:relative;background:rgba(0,0,0,.28);color:#fff;border-radius:4px;padding:0 3px;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+.tubebtn .num{position:relative;background:rgba(0,0,0,.68);color:#fff;border-radius:4px;padding:0 3px;text-shadow:0 1px 2px rgba(0,0,0,.8)}
 .tubebtn[aria-pressed="true"]{box-shadow:0 0 0 4px var(--accent-strong);z-index:2}
 .tubebtn.dashed{outline:2px dashed var(--dim);outline-offset:2px}
 .tubefibers{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
@@ -113,16 +129,16 @@ dl.facts dd{margin:2px 0 0;font-weight:700}
 .legend{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px 8px;font-size:13px}
 @media(min-width:560px){.legend{grid-template-columns:repeat(4,1fr)}}
 .legend li{display:flex;align-items:center;gap:6px}
-.grade{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-@media(min-width:560px){.grade{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:720px){.grade{grid-template-columns:repeat(4,1fr)}}
+.grade{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+@media(min-width:560px){.grade{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.grade{grid-template-columns:repeat(3,1fr)}} @media(min-width:1120px){.grade{grid-template-columns:repeat(4,1fr)}}
 .gradecard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px}
 .gradecard.sel{box-shadow:inset 0 0 0 2px var(--accent-strong)}
 .gradehead{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;padding:2px}
 .gradehead .t1{display:block;font-weight:800;font-size:14px}
 .gradehead .t2{display:block;font-size:12px;color:var(--dim);line-height:1.3}
 .fiberdots{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
-.fiberdots button{aspect-ratio:1;border-radius:50%;border:1px solid rgba(0,0,0,.35);font-size:12px;font-weight:800;padding:0;min-height:36px}
+.fiberdots button{aspect-ratio:1;border-radius:50%;border:1px solid rgba(0,0,0,.35);font-size:13px;font-weight:800;padding:0;min-height:44px;min-width:44px}
 .fiberdots button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent-strong)}
 .master{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-top:12px}
 .masterrow{display:flex;align-items:center;gap:12px;padding:10px 12px}
@@ -135,6 +151,11 @@ dl.facts dd{margin:2px 0 0;font-weight:700}
 .masterrow .meta{font-size:12px;font-weight:600;color:var(--dim)}
 .masterrow .colors{font-size:14px;margin-top:2px}
 .verbtn{background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:8px 14px;font-weight:600}
+.compare{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.compare caption{text-align:left;font-weight:700;padding:0 0 4px}
+.compare th,.compare td{padding:7px 6px;text-align:left;vertical-align:middle;border-top:1px solid var(--border)}
+.compare thead th{border-top:0;color:var(--dim)}
+.compare td .sw{margin-right:6px}
 .obs ul{margin:8px 0 0;padding-left:20px;color:var(--dim);font-size:14px}
 .obs li{margin:8px 0}.obs strong{color:var(--text)}
 .savedrow{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-top:8px}
@@ -149,6 +170,31 @@ dl.facts dd{margin:2px 0 0;font-weight:700}
 footer{margin-top:36px;border-top:1px solid var(--border);padding-top:14px;color:var(--dim);font-size:13px}
 footer p{margin:6px 0}
 :focus-visible{outline:3px solid var(--accent-strong);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.18);outline:1px solid var(--border)}
+.tubebtn .pd{position:absolute;top:2px;right:2px;background:var(--accent-strong);color:var(--on-accent);border-radius:50%;width:18px;height:18px;line-height:18px;font-size:11px;font-weight:900;z-index:3}
+table.master{width:100%;border-collapse:collapse}
+table.master caption{text-align:left;font-weight:700;padding:12px 12px 4px}
+table.master th,table.master td{padding:10px 12px;text-align:left;vertical-align:middle}
+table.master tbody tr+tr th,table.master tbody tr+tr td{border-top:1px solid var(--border)}
+table.master tr.ext-start th,table.master tr.ext-start td{border-top:4px solid var(--accent-strong)}
+table.master tr.sel th,table.master tr.sel td{background:var(--surface-alt)}
+.result-tools{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.result-tools button{background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-weight:700}
+@media(min-width:1024px){
+  main{max-width:1140px}
+  .layout-identificar{display:grid;grid-template-columns:minmax(360px,5fr) 7fr;gap:16px;align-items:start}
+  .layout-identificar .card{margin-top:0}
+  .layout-identificar>div .card{margin-top:12px}
+  .cabo-top{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .cabo-top .diagram{margin-top:0}
+  .cabo-top .card{margin-top:0}
+}
+@media print{
+  .toprow,.cables,.patterns,.tabs,.modes,footer,.verbtn,.result-actions,.resetbtn{display:none!important}
+  body{background:#fff;color:#000} main{max-width:none}
+  .card,.master{border-color:#999;break-inside:avoid}
+}
 </style>
 </head>
 <body>
@@ -162,73 +208,107 @@ footer p{margin:6px 0}
   <div class="cables" role="group" aria-label="Cabo óptico" id="cableSel"></div>
   <p class="struct mono" id="structLine"></p>
   <p class="struct2" id="structLine2"></p>
+  <div id="constructionSel"></div>
   <div class="patterns" role="group" aria-label="Padrão de cores" id="patternSel"></div>
-  <nav class="tabs" aria-label="Seções" id="tabNav"></nav>
+  <nav class="tabs" role="tablist" aria-label="Seções" id="tabNav"></nav>
+  <p class="sr-only" role="status" aria-live="polite" id="liveRegion"></p>
   <div id="view"></div>
   <footer>
-    <p><strong>Como usar em campo:</strong> escolha o cabo (288 ou 144 FO) e o padrão de cores, busque a fibra e confira o tubo e a posição. No padrão antigo, localize primeiro o tubo piloto (Verde) e o direcional (Amarelo) e conte os tubos Branco/Natural a partir do piloto, no sentido do direcional.</p>
-    <p>Histórico e favoritos ficam salvos só neste navegador, separados por cabo. Use “Reiniciar / limpar dados locais” para apagar tudo e voltar ao início.</p>
+    <p><strong>Como usar em campo:</strong> escolha o cabo (12, 24, 36, 48, 72, 96, 144 ou 288 FO), nos cabos 12, 24 e 36 FO confira a construção no cabo/fabricante, e o padrão de cores (ABNT / ANATEL ou TIA/EIA-598), busque a fibra e confira o tubo e a posição. No ABNT / ANATEL, localize primeiro o tubo piloto (Verde) e, quando houver, o direcional (Amarelo), contando os tubos Branco a partir do piloto, no sentido do direcional.</p>
+    <p>Histórico e favoritos ficam salvos só neste navegador, separados por cabo (e, nos cabos 12, 24 e 36 FO, por construção). Use “Reiniciar / limpar dados locais” para apagar tudo e voltar ao início.</p>
   </footer>
 </main>
 <script>
 "use strict";
-/* Dados exatos da tabela de identificação do cabo 288 FO (24 tubos x 12 fibras;
-   coroas físicas 9+15 separadas dos grupos de cores 12+12; tubo 20 Preto com
-   traço/anel amarelo/branco; binders apenas como observação) e do cabo 144 FO
-   (12 tubos x 12 fibras, mesma sequência de cores dos tubos 01-12). */
+/* Cabos 12, 24, 36, 48, 72, 96, 144 e 288 FO. Construção por fabricante
+   nos cabos 12 (1x12 campo / 6x2 ABNT), 24 (4x6 ABNT / 1x24 tubo central /
+   2x12) e 36 (6x6 ABNT / 3x12 internacional); 48=4x12, 72=6x12, 96=8x12,
+   144=12x12, 288=24x12. Dois padrões adotados das tabelas de Bruno:
+   abnt = "ABNT / ANATEL" (fibras na sequência brasileira do Ato ANATEL
+   nº 957/2018; tubos loose 1 Verde piloto, 2 Amarelo direcional, demais
+   Branco — coincide com o antigo piloto/direcional Telebrás, por isso
+   unificado num padrão só, sem duplicar; no 288, cada coroa física 9+15
+   tem seu piloto/direcional e os tubos 13-24 são Branco da coroa externa
+   contados a partir do piloto dela, sem marcador presumido: anéis só se o
+   fabricante aplicar, confira no cabo real);
+   tia = "TIA/EIA-598" (sequência internacional em tubos e fibras; no 288,
+   tubos 13-24 repetem as cores com traço/anel, amarelo/branco no tubo 20
+   Preto, conforme a tabela original). Links/estado antigos "atual" e
+   "antigo" migram para "abnt". */
 var COLOR_HEX={Azul:"#2563eb",Laranja:"#f97316",Verde:"#16a34a",Marrom:"#7c4a21",Cinza:"#7d8590",Branco:"#f4f6f8",Vermelho:"#dc2626",Preto:"#15181d",Amarelo:"#facc15",Violeta:"#7c3aed",Rosa:"#ec4899",Aqua:"#0ea5b7"};
-var LIGHT={Branco:1,Amarelo:1,Rosa:1,Aqua:1,Cinza:1,Laranja:1};
-var ATUAL=["Azul","Laranja","Verde","Marrom","Cinza","Branco","Vermelho","Preto","Amarelo","Violeta","Rosa","Aqua"];
-var ANTIGO_FIBERS=["Verde","Amarelo","Branco","Azul","Vermelho","Violeta","Marrom","Rosa","Preto","Cinza","Laranja","Aqua"];
-var FPT=12;
+var LIGHT={Branco:1,Amarelo:1,Rosa:1,Aqua:1,Cinza:1,Laranja:1,Verde:1};
+var ABNT=["Verde","Amarelo","Branco","Azul","Vermelho","Violeta","Marrom","Rosa","Preto","Cinza","Laranja","Aqua"];
+var TIA=["Azul","Laranja","Verde","Marrom","Cinza","Branco","Vermelho","Preto","Amarelo","Violeta","Rosa","Aqua"];
+var PATTERNS=["abnt","tia"];
+function seqFor(p){return p==="tia"?TIA:ABNT;}
+function isColoredPattern(p){return p==="tia";}
+var CABLES=[12,24,36,48,72,96,144,288];
+var CONSTRUCTIONS={12:["1x12","6x2"],24:["4x6","1x24","2x12"],36:["6x6","3x12"]};
+var constructions={12:"1x12",24:"4x6",36:"6x6"};
+function constructionOf(cable){return CONSTRUCTIONS[cable]?constructions[cable]:null;}
+function fibersPerTube(cable){var c=constructionOf(cable);return c?Number(c.split("x")[1]):12;}
+function totalTubes(cable){var c=constructionOf(cable);return c?Number(c.split("x")[0]):cable/12;}
+function constructionLabel(cable){var t=totalTubes(cable);return t+(t===1?" tubo":" tubos")+" × "+fibersPerTube(cable)+" fibras";}
+function constructionSuffix(cable){var c=constructionOf(cable);return c?" ("+c.replace("x","×")+")":"";}
+function hashFor(cable,fiber,pattern){var c=constructionOf(cable);var p=pattern||(typeof state!=="undefined"&&state?state.pattern:"abnt");return "#"+cable+(c?"-"+c:"")+"-"+p+"-"+fiber;}
 var STORE_KEY="calculadora-fibra-optica-publica-v1";
-function totalTubes(cable){return cable===288?24:12;}
+var STATE_KEY="calculadora-fibra-optica-estado-v1";
+function escAttr(v){return String(v).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 function pad(n,w){w=w||2;var s=String(n);while(s.length<w)s="0"+s;return s;}
 function textOn(c){return LIGHT[c]?"#141a21":"#ffffff";}
 function tubeInfo(tube,cable){
-  var crown=cable===144?"unica":(tube<=9?"interna":"externa");
-  var crownPos=cable===144?tube:(tube<=9?tube:tube-9);
-  var crownTotal=cable===144?12:(tube<=9?9:15);
+  var crown=cable!==288?"unica":(tube<=9?"interna":"externa");
+  var crownPos=cable!==288?tube:(tube<=9?tube:tube-9);
+  var crownTotal=cable!==288?totalTubes(cable):(tube<=9?9:15);
   var group=tube<=12?1:2;
-  var atualBase=ATUAL[(tube-1)%12];
-  var marker=tube<=12?null:(tube===20?"traço/anel amarelo/branco":"traço/anel preto");
-  var atualName=marker?atualBase+" + "+marker:atualBase;
-  var antigoBase,antigoRole;
-  if(cable===144&&tube===1){antigoBase="Verde";antigoRole="piloto";}
-  else if(cable===144&&tube===2){antigoBase="Amarelo";antigoRole="direcional";}
-  else if(cable===144){antigoBase="Branco";antigoRole=tube+"º tubo (contagem a partir do piloto, no sentido do direcional)";}
-  else if(tube===1){antigoBase="Verde";antigoRole="piloto da coroa interna";}
-  else if(tube===2){antigoBase="Amarelo";antigoRole="direcional da coroa interna";}
-  else if(tube<=9){antigoBase="Branco";antigoRole=crownPos+"º tubo da coroa interna (contagem a partir do piloto)";}
-  else if(tube===10){antigoBase="Verde";antigoRole="piloto da coroa externa";}
-  else if(tube===11){antigoBase="Amarelo";antigoRole="direcional da coroa externa";}
-  else{antigoBase="Branco";antigoRole=crownPos+"º tubo da coroa externa (contagem a partir do piloto)";}
-  var antigoName=antigoBase==="Branco"?"Branco/Natural":antigoBase+" ("+antigoRole.split(" da ")[0]+")";
-  return {cable:cable,tube:tube,rangeStart:(tube-1)*FPT+1,rangeEnd:tube*FPT,crown:crown,
-    crownPosition:crownPos,crownTotal:crownTotal,colorGroup:group,atualBase:atualBase,
-    atualMarker:marker,atualName:atualName,antigoBase:antigoBase,antigoName:antigoName,antigoRole:antigoRole};
+  var tiaBase=TIA[(tube-1)%12];
+  var tiaMarker=tube<=12?null:(tube===20?"traço/anel amarelo/branco":"traço/anel preto");
+  var tiaName=tiaMarker?tiaBase+" + "+tiaMarker:tiaBase;
+  var abntBase,abntRole;
+  if(cable!==288&&tube===1){abntBase="Verde";abntRole=totalTubes(cable)===1?"piloto (único tubo)":"piloto";}
+  else if(cable!==288&&tube===2){abntBase="Amarelo";abntRole="direcional";}
+  else if(cable!==288){abntBase="Branco";abntRole=tube+"º tubo (contagem a partir do piloto, no sentido do direcional)";}
+  else if(tube===1){abntBase="Verde";abntRole="piloto da coroa interna";}
+  else if(tube===2){abntBase="Amarelo";abntRole="direcional da coroa interna";}
+  else if(tube<=9){abntBase="Branco";abntRole=crownPos+"º tubo da coroa interna (contagem a partir do piloto)";}
+  else if(tube===10){abntBase="Verde";abntRole="piloto da coroa externa";}
+  else if(tube===11){abntBase="Amarelo";abntRole="direcional da coroa externa";}
+  else{abntBase="Branco";abntRole=crownPos+"º tubo da coroa externa (contagem a partir do piloto)";}
+  var abntName=abntBase==="Branco"?"Branco":abntBase+" ("+abntRole.split(" da ")[0]+")";
+  return {cable:cable,tube:tube,rangeStart:(tube-1)*fibersPerTube(cable)+1,rangeEnd:tube*fibersPerTube(cable),crown:crown,
+    crownPosition:crownPos,crownTotal:crownTotal,colorGroup:group,abntBase:abntBase,abntName:abntName,abntRole:abntRole,
+    tiaBase:tiaBase,tiaMarker:tiaMarker,tiaName:tiaName};
 }
 function fiberInfo(fiber,cable){
-  var tube=Math.floor((fiber-1)/FPT)+1;
-  var pos=((fiber-1)%FPT)+1;
+  var fpt=fibersPerTube(cable);
+  var tube=Math.floor((fiber-1)/fpt)+1;
+  var pos=((fiber-1)%fpt)+1;
+  var ring=pos>12?" + anel/listra":"";
   return {cable:cable,fiber:fiber,tube:tube,position:pos,tubeData:tubeInfo(tube,cable),
-    atualFiber:ATUAL[pos-1],antigoFiber:ANTIGO_FIBERS[pos-1]};
+    abntFiber:ABNT[(pos-1)%12]+ring,tiaFiber:TIA[(pos-1)%12]+ring,
+    abntFiberBase:ABNT[(pos-1)%12],tiaFiberBase:TIA[(pos-1)%12]};
 }
-function tubeColorName(t,p){return p==="atual"?t.atualName:t.antigoName;}
-function tubeBase(t,p){return p==="atual"?t.atualBase:t.antigoBase;}
-function fiberColor(f,p){return p==="atual"?f.atualFiber:f.antigoFiber;}
-function patternLabel(p){return p==="atual"?"ABNT Atual / TIA-598":"ABNT Antigo (Telebrás)";}
-function emptySaved(){return {"288":{favorites:[],history:[]},"144":{favorites:[],history:[]}};}
+function tubeColorName(t,p){return p==="tia"?t.tiaName:t.abntName;}
+function tubeBase(t,p){return p==="tia"?t.tiaBase:t.abntBase;}
+function tubeMarker(t,p){return p==="tia"?t.tiaMarker:null;}
+function fiberColor(f,p){return p==="tia"?f.tiaFiber:f.abntFiber;}
+function fiberBase(f,p){return p==="tia"?f.tiaFiberBase:f.abntFiberBase;}
+function posColorName(pos,p){return seqFor(p)[(pos-1)%12]+(pos>12?" + anel/listra":"");}
+function posColorBase(pos,p){return seqFor(p)[(pos-1)%12];}
+function patternLabel(p){return p==="tia"?"TIA/EIA-598":"ABNT / ANATEL";}
+function savedKey(cable){var c=constructionOf(cable);return c?cable+"-"+c:String(cable);}
+function emptySaved(){var o={};CABLES.forEach(function(c){if(CONSTRUCTIONS[c])CONSTRUCTIONS[c].forEach(function(k){o[c+"-"+k]={favorites:[],history:[]};});else o[String(c)]={favorites:[],history:[]};});return o;}
 function loadSaved(){
   try{
     var raw=localStorage.getItem(STORE_KEY);
     if(!raw)return emptySaved();
     var d=JSON.parse(raw),out=emptySaved();
-    [288,144].forEach(function(c){
-      var s=d&&d[String(c)];
+    Object.keys(out).forEach(function(k){
+      var c=Number(k.split("-")[0]);
+      var s=d&&(d[k]||(k==="36-3x12"?d["36"]:k==="12-1x12"?d["12"]:null));
       if(s){
-        if(Array.isArray(s.favorites))out[String(c)].favorites=s.favorites.filter(function(n){return Number.isInteger(n)&&n>=1&&n<=c;});
-        if(Array.isArray(s.history))out[String(c)].history=s.history.filter(function(h){return h&&Number.isInteger(h.fiber)&&h.fiber>=1&&h.fiber<=c;});
+        if(Array.isArray(s.favorites))out[k].favorites=s.favorites.filter(function(n){return Number.isInteger(n)&&n>=1&&n<=c;});
+        if(Array.isArray(s.history))out[k].history=s.history.filter(function(h){return h&&Number.isInteger(h.fiber)&&h.fiber>=1&&h.fiber<=c;});
       }
     });
     return out;
@@ -237,17 +317,61 @@ function loadSaved(){
 function persist(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state.saved));}catch(e){}}
 var state;
 function freshState(saved){
-  return {cable:288,pattern:"atual",tab:"identificar",mode:"numero",
-    selected:{288:215,144:1},selectedTube:{288:18,144:1},isExample:true,
+  return {cable:288,constructions:constructions,pattern:"abnt",tab:"identificar",mode:"numero",
+    selected:{12:1,24:1,36:1,48:1,72:1,96:1,144:1,288:215},selectedTube:{12:1,24:1,36:1,48:1,72:1,96:1,144:1,288:18},isExample:true,
     numberInput:"",inputError:"",tubeSel:18,posSel:11,
-    colorTube:"",colorFiber:"",colorMarker:"qualquer",saved:saved||emptySaved(),resetArmed:false};
+    colorTube:"",colorFiber:"",colorMarker:"qualquer",saved:saved||emptySaved(),resetArmed:false,
+    clearArmed:false,showAllColors:false,copied:false};
 }
-state=freshState(loadSaved());
+function loadWorkState(st){
+  try{
+    var d=JSON.parse(localStorage.getItem(STATE_KEY)||"null");
+    if(!d)return st;
+    if(d.constructions)Object.keys(CONSTRUCTIONS).forEach(function(c){if(CONSTRUCTIONS[c].indexOf(d.constructions[c])>=0)constructions[c]=d.constructions[c];});
+    if(d.construction36==="6x6"||d.construction36==="3x12")constructions[36]=d.construction36;
+    st.constructions=constructions;
+    if(CABLES.indexOf(d.cable)>=0)st.cable=d.cable;
+    if(PATTERNS.indexOf(d.pattern)>=0)st.pattern=d.pattern;else if(d.pattern==="atual"||d.pattern==="antigo")st.pattern="abnt";
+    if(["identificar","cabo","tabela","salvos"].indexOf(d.tab)>=0)st.tab=d.tab;
+    if(["numero","tubo","cores"].indexOf(d.mode)>=0)st.mode=d.mode;
+    CABLES.forEach(function(c){
+      if(d.selected&&Number.isInteger(d.selected[c])&&d.selected[c]>=1&&d.selected[c]<=c){
+        st.selected[c]=d.selected[c];st.selectedTube[c]=fiberInfo(d.selected[c],c).tube;
+        if(c===288&&d.selected[c]!==215)st.isExample=false;
+      }
+    });
+    if(Number.isInteger(d.tubeSel)&&d.tubeSel>=1&&d.tubeSel<=totalTubes(st.cable))st.tubeSel=d.tubeSel;
+    if(Number.isInteger(d.posSel)&&d.posSel>=1&&d.posSel<=fibersPerTube(st.cable))st.posSel=d.posSel;
+    return st;
+  }catch(e){return st;}
+}
+function persistWork(){
+  try{localStorage.setItem(STATE_KEY,JSON.stringify({cable:state.cable,constructions:constructions,pattern:state.pattern,tab:state.tab,mode:state.mode,selected:state.selected,tubeSel:state.tubeSel,posSel:state.posSel}));}catch(e){}
+}
+function applyHash(st){
+  var m=/^#(12|24|36|48|72|96|144|288)(?:-(\dx\d{1,2}))?(?:-(abnt|atual|tia|antigo))?-(\d{1,3})$/.exec(location.hash||"");
+  if(!m)return false;
+  var cable=Number(m[1]),fiber=Number(m[4]);
+  if(fiber<1||fiber>cable)return false;
+  if(m[2]&&(!CONSTRUCTIONS[cable]||CONSTRUCTIONS[cable].indexOf(m[2])<0))return false;
+  if(m[2])constructions[cable]=m[2];
+  else if(cable===12)constructions[12]="1x12";
+  else if(cable===24)constructions[24]="4x6";
+  st.constructions=constructions;
+  if(m[3])st.pattern=(m[3]==="atual"||m[3]==="antigo")?"abnt":m[3];
+  st.cable=cable;st.selected[cable]=fiber;st.selectedTube[cable]=fiberInfo(fiber,cable).tube;
+  st.tubeSel=st.selectedTube[cable];st.posSel=fiberInfo(fiber,cable).position;
+  if(cable===288)st.isExample=fiber===215;
+  st.tab="identificar";
+  return true;
+}
+state=loadWorkState(freshState(loadSaved()));
+applyHash(state);
 function recordLookup(cable,fiber){
-  var h=state.saved[String(cable)].history;
+  var h=state.saved[savedKey(cable)].history;
   var rest=h.filter(function(x){return x.fiber!==fiber;});
   rest.unshift({fiber:fiber,at:Date.now()});
-  state.saved[String(cable)].history=rest.slice(0,50);
+  state.saved[savedKey(cable)].history=rest.slice(0,50);
   persist();
 }
 function selectFiber(fiber,opts){
@@ -258,35 +382,48 @@ function selectFiber(fiber,opts){
   state.selectedTube[state.cable]=fiberInfo(fiber,state.cable).tube;
   if(opts.goToResult)state.tab="identificar";
   if(opts.record!==false)recordLookup(state.cable,fiber);
+  try{history.replaceState(null,"",hashFor(state.cable,fiber));}catch(e){}
   render();
 }
 function swatch(color,marker,size){
   size=size||28;
   var mk="";
   if(marker==="traço/anel preto")mk='<span class="mk mk-preto"></span>';
+  if(marker==="traço/anel branco")mk='<span class="mk mk-br"></span>';
   if(marker==="traço/anel amarelo/branco")mk='<span class="mk mk-am"></span><span class="mk mk-br"></span>';
   return '<span class="sw" aria-hidden="true" style="width:'+size+'px;height:'+size+'px;background:'+(COLOR_HEX[color]||"#888")+'">'+mk+'</span>';
 }
-function legend(pattern){
-  var order=pattern==="atual"?ATUAL:ANTIGO_FIBERS;
+function legend(pattern,cable){
+  var fpt=fibersPerTube(cable||state.cable);
+  var order=seqFor(pattern).slice(0,Math.min(fpt,12));
   return '<ul class="legend">'+order.map(function(c,i){
-    return '<li>'+swatch(c,null,16)+'<span class="mono bold">'+(i+1)+'</span> '+c+'</li>';
-  }).join("")+"</ul>";
+    return '<li>'+swatch(c,null,16)+'<span class="mono bold">'+(i+1)+(fpt>12?"/"+(i+13):"")+'</span> '+c+'</li>';
+  }).join("")+"</ul>"+(fpt>12?'<p class="small dim">Posições 13–24 repetem as cores 1–12 com anel/listra.</p>':"");
 }
 function renderHeader(){
   var cable=state.cable;
-  document.getElementById("cableSel").innerHTML=[[288,"24 tubos × 12 fibras"],[144,"12 tubos × 12 fibras"]].map(function(x){
+  document.getElementById("cableSel").innerHTML=CABLES.map(function(c){var x=[c,constructionLabel(c).replace(" fibras","")];
     return '<button type="button" class="cablebtn" data-action="cable" data-cable="'+x[0]+'" aria-pressed="'+(cable===x[0])+'" aria-label="Cabo '+x[0]+' FO, '+x[1]+'"><span class="big mono">'+x[0]+' FO</span><span class="det">'+x[1]+"</span></button>";
   }).join("");
-  document.getElementById("structLine").innerHTML='Cabo óptico <strong>'+cable+" FO</strong> · "+totalTubes(cable)+" tubos loose × 12 fibras";
+  document.getElementById("structLine").innerHTML='Cabo óptico <strong>'+cable+" FO</strong> · "+constructionLabel(cable).replace(" tubo "," tubo loose ").replace(" tubos "," tubos loose ");
   document.getElementById("structLine2").textContent=cable===288
     ?"Coroa interna: tubos 01–09 (fibras 001–108) · Coroa externa: tubos 10–24 (fibras 109–288)"
-    :"Tubos 01–12 (fibras 001–144) · mesma sequência de cores dos tubos 01–12 do cabo 288 FO";
-  document.getElementById("patternSel").innerHTML=[["atual","ABNT Atual / TIA-598"],["antigo","ABNT Antigo (Telebrás)"]].map(function(x){
+    :(totalTubes(cable)===1?"Tubo 01 (fibras 001–"+pad(cable,3)+")":"Tubos 01–"+pad(totalTubes(cable))+" (fibras 001–"+pad(cable,3)+")")+" · "+(state.pattern==="tia"?"sequência internacional TIA/EIA-598 nos tubos e nas fibras":"ABNT / ANATEL: fibras na sequência brasileira e tubos piloto (Verde) / direcional (Amarelo) / Branco");
+  var consNotes={
+    12:"Depende do cabo/fabricante: <strong>1×12</strong> é a construção de campo/drop e tubo único; nas linhas ABNT multitubo (Furukawa/Lightera, Prysmian Brasil) o 12 FO vem em <strong>6×2</strong> (unidades de 2 fibras). Confira no cabo real antes de identificar.",
+    24:"Depende do fabricante: nas linhas ABNT multitubo o 24 FO é <strong>4×6</strong>; em tubo central único/ASU (ex.: Lightera CFOA-AS-RA) é <strong>1×24</strong>, com as cores 13–24 repetidas com anel/listra; também existe <strong>2×12</strong>. Confira a construção no cabo real antes de identificar.",
+    36:"Depende do fabricante: nas linhas ABNT CFOA/CFOI da <strong>Furukawa/Lightera</strong> e da <strong>Prysmian Brasil</strong>, o 36 FO é <strong>6×6</strong>; nas linhas internacionais loose tube da <strong>CommScope</strong> e da <strong>Belden</strong>, é <strong>3×12</strong>. Confira a construção no cabo real antes de identificar."
+  };
+  document.getElementById("constructionSel").innerHTML=!CONSTRUCTIONS[cable]?"":'<div class="construction"><strong>Construção do cabo '+cable+' FO</strong><div class="patterns" role="group" aria-label="Construção do cabo '+cable+' FO" style="grid-template-columns:repeat('+CONSTRUCTIONS[cable].length+',1fr)">'+
+    CONSTRUCTIONS[cable].map(function(k){
+      var parts=k.split("x");
+      return '<button type="button" data-action="construction" data-construction="'+k+'" aria-pressed="'+(constructions[cable]===k)+'">'+parts[0]+(parts[0]==="1"?" tubo":" tubos")+" × "+parts[1]+" fibras</button>";
+    }).join("")+"</div><p>"+consNotes[cable]+"</p></div>";
+  document.getElementById("patternSel").innerHTML=[["abnt","ABNT / ANATEL"],["tia","TIA/EIA-598"]].map(function(x){
     return '<button type="button" data-action="pattern" data-pattern="'+x[0]+'" aria-pressed="'+(state.pattern===x[0])+'">'+x[1]+"</button>";
   }).join("");
   document.getElementById("tabNav").innerHTML=[["identificar","Identificar"],["cabo","Seção e grade"],["tabela","Tabela mestra"],["salvos","Salvos"]].map(function(x){
-    return '<button type="button" data-action="tab" data-tab="'+x[0]+'" aria-pressed="'+(state.tab===x[0])+'">'+x[1]+"</button>";
+    return '<button type="button" role="tab" id="tab-'+x[0]+'" aria-controls="view" aria-selected="'+(state.tab===x[0])+'" tabindex="'+(state.tab===x[0]?"0":"-1")+'" data-action="tab" data-tab="'+x[0]+'">'+x[1]+"</button>";
   }).join("");
   var rb=document.getElementById("resetBtn");
   rb.textContent=state.resetArmed?"Toque de novo para apagar tudo":"Reiniciar / limpar dados locais";
@@ -304,32 +441,32 @@ function searchCard(){
   var body="";
   if(state.mode==="numero"){
     body='<form id="numForm"><label for="fiberNumber">Número da fibra (1 a '+cable+") — cabo "+cable+' FO</label>'+
-      '<div class="row"><input type="text" id="fiberNumber" inputmode="numeric" autocomplete="off" placeholder="'+(cable===288?"Ex.: 215":"Ex.: 13")+'" value="'+state.numberInput+'">'+
+      '<div class="row"><input type="text" id="fiberNumber" inputmode="numeric" autocomplete="off" placeholder="'+({12:"Ex.: 7",24:"Ex.: 13",36:"Ex.: 25",48:"Ex.: 25",72:"Ex.: 37",96:"Ex.: 49",144:"Ex.: 13",288:"Ex.: 215"})[cable]+'" value="'+escAttr(state.numberInput)+'">'+
       '<button type="submit" class="primary">Buscar</button></div>'+
       (state.inputError?'<p class="error" role="alert">'+state.inputError+"</p>":"")+"</form>";
   }else if(state.mode==="tubo"){
     var tubeOpts="",posOpts="",t,p;
     for(t=1;t<=tubes;t++)tubeOpts+='<option value="'+t+'"'+(t===state.tubeSel?" selected":"")+">Tubo "+pad(t)+" — "+tubeColorName(tubeInfo(t,cable),pattern)+"</option>";
-    for(p=1;p<=12;p++)posOpts+='<option value="'+p+'"'+(p===state.posSel?" selected":"")+">"+p+"ª fibra — "+(pattern==="atual"?ATUAL[p-1]:ANTIGO_FIBERS[p-1])+"</option>";
+    for(p=1;p<=fibersPerTube(cable);p++)posOpts+='<option value="'+p+'"'+(p===state.posSel?" selected":"")+">"+p+"ª fibra — "+posColorName(p,pattern)+"</option>";
     body='<form id="tubeForm"><div class="grid2"><div><label for="tubeSel">Tubo (01–'+pad(tubes)+')</label><select id="tubeSel">'+tubeOpts+'</select></div>'+
-      '<div><label for="posSel">Posição no tubo (1–12)</label><select id="posSel">'+posOpts+'</select></div></div>'+
-      '<button type="submit" class="primary wide">Identificar fibra '+((state.tubeSel-1)*FPT+state.posSel)+"</button></form>";
+      '<div><label for="posSel">Posição no tubo (1–'+fibersPerTube(cable)+')</label><select id="posSel">'+posOpts+'</select></div></div>'+
+      '<button type="submit" class="primary wide">Identificar fibra '+((state.tubeSel-1)*fibersPerTube(cable)+state.posSel)+"</button></form>";
   }else{
-    var tubeColors=pattern==="atual"?ATUAL:["Verde","Amarelo","Branco"];
-    var fiberColors=pattern==="atual"?ATUAL:ANTIGO_FIBERS;
+    var tubeColors=isColoredPattern(pattern)?seqFor(pattern).slice(0,totalTubes(cable)):["Verde","Amarelo","Branco"].slice(0,Math.min(3,totalTubes(cable)));
+    var fiberColors=seqFor(pattern).slice(0,Math.min(fibersPerTube(cable),12));
     body='<p class="small dim" style="margin:0">Busca no padrão <strong style="color:var(--text)">'+patternLabel(pattern)+"</strong>. Escolha a cor do tubo, a da fibra, ou as duas.</p>"+
       '<div class="grid2" style="margin-top:12px"><div><label for="colorTube">Cor do tubo</label><div class="withsw">'+
       (state.colorTube?swatch(state.colorTube,null,24):"")+
       '<select id="colorTube"><option value="">Qualquer tubo</option>'+tubeColors.map(function(c){
-        return '<option value="'+c+'"'+(c===state.colorTube?" selected":"")+">"+(pattern==="antigo"&&c==="Branco"?"Branco/Natural":c)+"</option>";
+        return '<option value="'+c+'"'+(c===state.colorTube?" selected":"")+">"+c+"</option>";
       }).join("")+'</select></div></div>'+
       '<div><label for="colorFiber">Cor da fibra</label><div class="withsw">'+
       (state.colorFiber?swatch(state.colorFiber,null,24):"")+
       '<select id="colorFiber"><option value="">Qualquer fibra</option>'+fiberColors.map(function(c,i){
-        return '<option value="'+c+'"'+(c===state.colorFiber?" selected":"")+">"+c+" ("+(i+1)+"ª posição)</option>";
+        return '<option value="'+c+'"'+(c===state.colorFiber?" selected":"")+">"+c+" ("+(i+1)+(fibersPerTube(cable)>12?"/"+(i+13):"")+"ª posição)</option>";
       }).join("")+"</select></div></div></div>";
-    if(pattern==="atual"&&cable===144)body+='<p class="small dim">No cabo 144 FO são só os tubos 01–12, sem traço/anel.</p>';
-    if(pattern==="atual"&&cable===288){
+    if(isColoredPattern(pattern)&&cable!==288)body+='<p class="small dim">No cabo '+cable+" FO "+(totalTubes(cable)===1?"é só o tubo 01":"são só os tubos 01–"+pad(totalTubes(cable)))+", sem traço/anel.</p>";
+    if(isColoredPattern(pattern)&&cable===288){
       body+='<div style="margin-top:12px"><label for="colorMarker">Traço/anel do tubo</label><select id="colorMarker">'+
         [["qualquer","Com ou sem traço (grupos 1 e 2)"],["sem","Sem traço — grupo de cores 1 (tubos 01–12)"],["com","Com traço/anel — grupo de cores 2 (tubos 13–24)"]].map(function(o){
           return '<option value="'+o[0]+'"'+(o[0]===state.colorMarker?" selected":"")+">"+o[1]+"</option>";
@@ -348,70 +485,79 @@ function colorResultsHtml(){
     f=fiberInfo(n,cable);
     if(state.colorTube){
       if(tubeBase(f.tubeData,pattern)!==state.colorTube)continue;
-      if(pattern==="atual"&&state.colorMarker!=="qualquer"){
-        var has=f.tubeData.atualMarker!==null;
+      if(isColoredPattern(pattern)&&state.colorMarker!=="qualquer"){
+        var has=tubeMarker(f.tubeData,pattern)!==null;
         if(state.colorMarker==="sem"&&has)continue;
         if(state.colorMarker==="com"&&!has)continue;
       }
     }
-    if(state.colorFiber&&fiberColor(f,pattern)!==state.colorFiber)continue;
+    if(state.colorFiber&&fiberBase(f,pattern)!==state.colorFiber)continue;
     matches.push(f);
   }
   var groups={},order=[];
   matches.forEach(function(m){if(!groups[m.tube]){groups[m.tube]=[];order.push(m.tube);}groups[m.tube].push(m);});
   var html='<p class="small bold" style="margin:16px 0 0">'+matches.length+(matches.length===1?" fibra encontrada":" fibras encontradas")+"</p>";
-  order.forEach(function(tube){
+  var visibleOrder=order;
+  if(matches.length>48&&!state.showAllColors){
+    visibleOrder=order.slice(0,4);
+    html+='<p class="small dim">Muitos resultados: mostrando os 4 primeiros tubos. Escolha também a cor da fibra para afunilar, ou toque em “Mostrar todas”.</p>';
+  }
+  visibleOrder.forEach(function(tube){
     var td=tubeInfo(tube,cable);
-    html+='<p class="grouphead">'+swatch(tubeBase(td,pattern),pattern==="atual"?td.atualMarker:null,20)+
+    html+='<p class="grouphead">'+swatch(tubeBase(td,pattern),tubeMarker(td,pattern),20)+
       '<span class="mono bold">Tubo '+pad(tube)+'</span><span class="dim">'+tubeColorName(td,pattern)+" · fibras "+pad(td.rangeStart,3)+"–"+pad(td.rangeEnd,3)+"</span></p>"+
       '<div class="chips">'+groups[tube].map(function(m){
-        return '<button type="button" class="chip mono" data-action="pick" data-fiber="'+m.fiber+'" aria-pressed="'+(m.fiber===state.selected[cable])+'" aria-label="Fibra '+m.fiber+" do cabo "+cable+" FO, tubo "+pad(m.tube)+", "+m.position+"ª posição, fibra "+fiberColor(m,pattern)+'">'+swatch(fiberColor(m,pattern),null,18)+pad(m.fiber,3)+"</button>";
+        return '<button type="button" class="chip mono" data-action="pick" data-fiber="'+m.fiber+'" aria-pressed="'+(m.fiber===state.selected[cable])+'" aria-label="Fibra '+m.fiber+" do cabo "+cable+" FO, tubo "+pad(m.tube)+", "+m.position+"ª posição, fibra "+fiberColor(m,pattern)+'">'+swatch(fiberBase(m,pattern),null,18)+pad(m.fiber,3)+"</button>";
       }).join("")+"</div>";
   });
+  if(matches.length>48&&!state.showAllColors)
+    html+='<button type="button" class="primary wide" data-action="show-all-colors">Mostrar todas as '+matches.length+' fibras</button>';
   return html;
 }
 function resultCard(){
   var cable=state.cable,pattern=state.pattern;
   var info=fiberInfo(state.selected[cable],cable),td=info.tubeData;
-  var isFav=state.saved[String(cable)].favorites.indexOf(info.fiber)>=0;
+  var isFav=state.saved[savedKey(cable)].favorites.indexOf(info.fiber)>=0;
   var isExample=cable===288&&state.isExample;
-  var order=pattern==="atual"?["atual","antigo"]:["antigo","atual"];
+  var order=[pattern].concat(PATTERNS.filter(function(p){return p!==pattern;}));
   var facts='<div><dt>Faixa do tubo</dt><dd class="mono">'+pad(td.rangeStart,3)+"–"+pad(td.rangeEnd,3)+"</dd></div>"+
-    '<div><dt>Posição</dt><dd class="mono">'+info.position+"ª de 12</dd></div>";
+    '<div><dt>Posição</dt><dd class="mono">'+info.position+"ª de "+fibersPerTube(cable)+"</dd></div>";
   if(cable===288){
     facts+='<div><dt>Coroa física</dt><dd>'+(td.crown==="interna"?"Interna":"Externa")+" ("+td.crownPosition+"º de "+td.crownTotal+")</dd></div>"+
-      '<div><dt>Grupo de cores</dt><dd>Grupo '+td.colorGroup+" ("+(td.colorGroup===1?"sem traço":"com traço/anel")+")</dd></div>";
+      (pattern==="tia"
+        ?'<div><dt>Grupo de cores TIA</dt><dd>Grupo '+td.colorGroup+" ("+(td.colorGroup===1?"sem traço":"com traço/anel")+")</dd></div>"
+        :'<div><dt>Tubo ABNT / ANATEL</dt><dd>'+td.abntName+"</dd></div>");
   }else{
-    facts+='<div><dt>Posição no cabo</dt><dd>Tubo '+td.tube+' de 12</dd></div><div><dt>Traço/anel</dt><dd>Sem traço (tubos 01–12)</dd></div>';
+    facts+='<div><dt>Posição no cabo</dt><dd>Tubo '+td.tube+" de "+totalTubes(cable)+'</dd></div><div><dt>Traço/anel</dt><dd>Sem traço'+(totalTubes(cable)===1?" (tubo único)":" (tubos 01–"+pad(totalTubes(cable))+")")+"</dd></div>";
   }
   var patCards=order.map(function(p){
     return '<div class="patcard'+(p===pattern?" active":"")+'"><p class="small bold" style="margin:0">'+patternLabel(p)+"</p>"+
-      '<p class="colorline">'+swatch(tubeBase(td,p),p==="atual"?td.atualMarker:null,34)+
+      '<p class="colorline">'+swatch(tubeBase(td,p),tubeMarker(td,p),34)+
       '<span><span class="cap">Tubo '+pad(info.tube)+'</span><span class="nm">'+tubeColorName(td,p)+"</span>"+
-      (p==="antigo"?'<span class="role">'+td.antigoRole+"</span>":"")+"</span></p>"+
-      '<p class="colorline">'+swatch(fiberColor(info,p),null,34)+
+      (p==="abnt"?'<span class="role">'+td.abntRole+"</span>":"")+"</span></p>"+
+      '<p class="colorline">'+swatch(fiberBase(info,p),null,34)+
       '<span><span class="cap">Fibra ('+info.position+'ª posição)</span><span class="nm">'+fiberColor(info,p)+"</span></span></p></div>";
   }).join("");
   var notes="";
-  if(cable===288&&td.tube>=10&&td.tube<=12)
+  if(pattern==="tia"&&cable===288&&td.tube>=10&&td.tube<=12)
     notes+='<p class="note">Atenção: o tubo '+pad(td.tube)+' já está na <strong>coroa externa</strong>, mas ainda pertence ao <strong>grupo de cores 1</strong> (sem traço). Coroa física (9 + 15) e grupo de cores (12 + 12) não coincidem.</p>';
   if(cable===288&&td.tube===20)
-    notes+='<p class="note">A tabela indica o marcador do tubo 20 como traço/anel <strong>amarelo ou branco</strong> sobre o preto, sem definir qual dos dois — confira no cabo real.</p>';
-  if(td.antigoBase==="Branco")
-    notes+='<p class="note">No padrão antigo, este tubo é Branco/Natural: a identificação depende de <strong>contar a partir do tubo piloto (Verde)</strong> no sentido do direcional (Amarelo) — '+
-      (cable===288?"é o "+td.crownPosition+"º tubo da coroa "+td.crown+".":"é o "+td.tube+"º tubo dos 12 do cabo 144 FO.")+"</p>";
+    notes+='<p class="note">No TIA/EIA-598, o tubo 20 é Preto repetido (grupo de cores 2): pela tabela original, o marcador é traço/anel <strong>amarelo/branco</strong> — confira no cabo real.</p>';
+  if(td.abntBase==="Branco")
+    notes+='<p class="note">No ABNT / ANATEL, este tubo é Branco: a identificação depende de <strong>contar a partir do tubo piloto (Verde)</strong> no sentido do direcional (Amarelo) — '+
+      (cable===288?"é o "+td.crownPosition+"º tubo da coroa "+td.crown+".":"é o "+td.tube+"º tubo dos "+totalTubes(cable)+" do cabo "+cable+" FO.")+"</p>";
   return '<article class="card"><div class="result-head"><div>'+
-    '<p class="small bold dim" style="margin:0">Fibra · cabo '+cable+" FO"+(isExample?" (exemplo da tabela)":"")+"</p>"+
+    '<p class="small bold dim" style="margin:0">Fibra · cabo '+cable+" FO"+constructionSuffix(cable)+(isExample?" (exemplo da tabela)":"")+"</p>"+
     '<p class="fibernum mono">'+pad(info.fiber,3)+"</p>"+
     '<p style="margin:6px 0 0">Tubo <strong class="mono">'+pad(info.tube)+"</strong> · "+info.position+"ª fibra do tubo</p></div>"+
     '<div class="result-actions"><button type="button" class="favbtn" data-action="fav" aria-pressed="'+isFav+'" aria-label="'+(isFav?"Remover fibra "+info.fiber+" do cabo "+cable+" FO dos favoritos":"Favoritar fibra "+info.fiber+" do cabo "+cable+" FO")+'">'+(isFav?"★":"☆")+"</button>"+
-    '<div class="prevnext"><button type="button" class="mono" data-action="prev" '+(info.fiber<=1?"disabled":"")+' aria-label="Fibra anterior">‹ '+(info.fiber>1?pad(info.fiber-1,3):"—")+"</button>"+
+    '<div class="result-tools"><button type="button" data-action="copy" aria-label="Copiar resultado e link direto desta fibra">'+(state.copied?"Copiado!":"Copiar resultado")+"</button></div>"+'<div class="prevnext"><button type="button" class="mono" data-action="prev" '+(info.fiber<=1?"disabled":"")+' aria-label="Fibra anterior">‹ '+(info.fiber>1?pad(info.fiber-1,3):"—")+"</button>"+
     '<button type="button" class="mono" data-action="next" '+(info.fiber>=cable?"disabled":"")+' aria-label="Próxima fibra">'+(info.fiber<cable?pad(info.fiber+1,3):"—")+" ›</button></div></div></div>"+
     '<dl class="facts">'+facts+'</dl><div class="patcards">'+patCards+"</div>"+notes+
     '<div class="calc"><p class="small bold" style="margin:0">Como foi calculado</p><ol class="mono">'+
-    "<li>Tubo = parte inteira de ("+info.fiber+" − 1) ÷ 12 + 1 = "+Math.floor((info.fiber-1)/12)+" + 1 = "+info.tube+"</li>"+
-    "<li>Posição = resto de ("+info.fiber+" − 1) ÷ 12 + 1 = "+((info.fiber-1)%12)+" + 1 = "+info.position+"</li>"+
-    "<li>Conferência: ("+info.tube+" − 1) × 12 + "+info.position+" = "+((info.tube-1)*12+info.position)+"</li></ol></div></article>";
+     "<li>Tubo = parte inteira de ("+info.fiber+" − 1) ÷ "+fibersPerTube(cable)+" + 1 = "+Math.floor((info.fiber-1)/fibersPerTube(cable))+" + 1 = "+info.tube+"</li>"+
+    "<li>Posição = resto de ("+info.fiber+" − 1) ÷ "+fibersPerTube(cable)+" + 1 = "+((info.fiber-1)%fibersPerTube(cable))+" + 1 = "+info.position+"</li>"+
+    "<li>Conferência: ("+info.tube+" − 1) × "+fibersPerTube(cable)+" + "+info.position+" = "+((info.tube-1)*fibersPerTube(cable)+info.position)+"</li></ol></div></article>";
 }
 </script>
 <script>
@@ -421,42 +567,44 @@ function diagramHtml(){
   var btns="",tube;
   for(tube=1;tube<=totalTubes(cable);tube++){
     var inner=cable===288&&tube<=9;
-    var idx=cable===144?tube-1:(inner?tube-1:tube-10);
-    var count=cable===144?12:(inner?9:15);
+    var idx=cable!==288?tube-1:(inner?tube-1:tube-10);
+    var count=cable!==288?totalTubes(cable):(inner?9:15);
     var angle=(idx/count)*2*Math.PI-Math.PI/2;
-    var radius=inner?21:38.5;
+    var radius=totalTubes(cable)===1?0:(cable===288?(inner?21:38.5):(totalTubes(cable)<=6?29:34));
     var x=50+radius*Math.cos(angle),y=50+radius*Math.sin(angle);
     var td=tubeInfo(tube,cable),base=tubeBase(td,pattern);
-    var hasMarker=pattern==="atual"&&td.atualMarker!==null;
+    var marker=tubeMarker(td,pattern);
+    var hasMarker=marker!==null;
     var mk="";
-    if(hasMarker&&td.atualMarker==="traço/anel preto")mk='<span class="mk mk-preto"></span>';
-    if(hasMarker&&td.atualMarker==="traço/anel amarelo/branco")mk='<span class="mk mk-am"></span><span class="mk mk-br"></span>';
+    if(marker==="traço/anel preto")mk='<span class="mk mk-preto"></span>';
+    if(marker==="traço/anel branco")mk='<span class="mk mk-br"></span>';
+    if(marker==="traço/anel amarelo/branco")mk='<span class="mk mk-am"></span><span class="mk mk-br"></span>';
     var label=cable===288
       ?"Tubo "+pad(tube)+" do cabo 288 FO, "+tubeColorName(td,pattern)+", coroa "+td.crown+", fibras "+pad(td.rangeStart,3)+" a "+pad(td.rangeEnd,3)
-      :"Tubo "+pad(tube)+" do cabo 144 FO, "+tubeColorName(td,pattern)+", tubo "+tube+" de 12, fibras "+pad(td.rangeStart,3)+" a "+pad(td.rangeEnd,3);
-    btns+='<button type="button" class="tubebtn mono'+(hasMarker&&tube!==sel?" dashed":"")+'" data-action="tube" data-tube="'+tube+'" aria-pressed="'+(tube===sel)+'" aria-label="'+label+'" title="Tubo '+pad(tube)+" · "+tubeColorName(td,pattern)+'" style="left:'+x.toFixed(2)+"%;top:"+y.toFixed(2)+"%;width:"+(cable===144?16:13.5)+"%;background:"+COLOR_HEX[base]+";color:"+textOn(base)+'">'+mk+'<span class="num">'+pad(tube)+"</span></button>";
+      :"Tubo "+pad(tube)+" do cabo "+cable+" FO, "+tubeColorName(td,pattern)+", tubo "+tube+" de "+totalTubes(cable)+", fibras "+pad(td.rangeStart,3)+" a "+pad(td.rangeEnd,3);
+    btns+='<button type="button" class="tubebtn mono'+(hasMarker&&tube!==sel?" dashed":"")+'" data-action="tube" data-tube="'+tube+'" aria-pressed="'+(tube===sel)+'" aria-label="'+label+'" title="Tubo '+pad(tube)+" · "+tubeColorName(td,pattern)+'" style="left:'+x.toFixed(2)+"%;top:"+y.toFixed(2)+"%;width:"+(cable===288?15.5:({1:34,2:27,3:27,4:24,6:22,8:20,12:17})[totalTubes(cable)]||17)+"%;background:"+COLOR_HEX[base]+";color:"+textOn(base)+'">'+mk+(pattern==="abnt"&&(td.abntRole.indexOf("piloto")===0||td.abntRole.indexOf("direcional")===0)?'<span class="pd" aria-hidden="true">'+(td.abntRole.indexOf("piloto")===0?"P":"D")+"</span>":"")+'<span class="num">'+pad(tube)+"</span></button>";
   }
   return '<div class="diagram"><div class="outer" aria-hidden="true"></div>'+
     (cable===288?'<div class="inner-ring" aria-hidden="true"></div>':"")+
-    '<div class="center" aria-hidden="true">elemento central</div>'+btns+"</div>";
+    (totalTubes(cable)===1?"":'<div class="center" aria-hidden="true">elemento central</div>')+btns+"</div>";
 }
 function tubeDetailHtml(){
   var cable=state.cable,pattern=state.pattern,tube=state.selectedTube[cable];
   var td=tubeInfo(tube,cable),sel=state.selected[cable];
   var fibers="",pos;
-  for(pos=1;pos<=12;pos++){
-    var fiber=(tube-1)*FPT+pos;
-    var color=pattern==="atual"?ATUAL[pos-1]:ANTIGO_FIBERS[pos-1];
+  for(pos=1;pos<=fibersPerTube(cable);pos++){
+    var fiber=(tube-1)*fibersPerTube(cable)+pos;
+    var color=posColorName(pos,pattern),colorBase=posColorBase(pos,pattern);
     fibers+='<button type="button" data-action="pick-go" data-fiber="'+fiber+'" aria-pressed="'+(fiber===sel)+'" aria-label="Identificar fibra '+fiber+" do cabo "+cable+" FO, "+pos+"ª posição do tubo "+pad(tube)+", cor "+color+'">'+
-      swatch(color,null,22)+'<span class="mono bold small">'+pad(fiber,3)+'</span><span class="small">'+pos+"ª · "+color+"</span></button>";
+      swatch(colorBase,null,22)+'<span class="mono bold small">'+pad(fiber,3)+'</span><span class="small">'+pos+"ª · "+color+"</span></button>";
   }
   return '<div class="card"><p style="margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap">'+
-    swatch(tubeBase(td,pattern),pattern==="atual"?td.atualMarker:null,32)+
+    swatch(tubeBase(td,pattern),tubeMarker(td,pattern),32)+
     '<span class="mono" style="font-size:20px;font-weight:900">Tubo '+pad(tube)+'</span><span class="bold">'+tubeColorName(td,pattern)+"</span></p>"+
     '<p class="small dim" style="margin:6px 0 0">Cabo '+cable+" FO · Fibras "+pad(td.rangeStart,3)+"–"+pad(td.rangeEnd,3)+" · "+
-    (cable===288?"Coroa "+td.crown+" ("+td.crownPosition+"º de "+td.crownTotal+") · Grupo de cores "+td.colorGroup+(td.colorGroup===1?" (sem traço)":" (com traço/anel)")
-                :"Tubo "+td.tube+" de 12 · sem traço/anel")+"</p>"+
-    '<p class="small dim" style="margin:4px 0 0">Atual: <strong style="color:var(--text)">'+td.atualName+'</strong> · Antigo: <strong style="color:var(--text)">'+td.antigoName+"</strong> ("+td.antigoRole+")</p>"+
+    (cable===288?"Coroa "+td.crown+" ("+td.crownPosition+"º de "+td.crownTotal+")"+(pattern==="tia"?" · Grupo de cores "+td.colorGroup+(td.colorGroup===1?" (sem traço)":" (com traço/anel)"):" · "+td.abntRole)
+                :"Tubo "+td.tube+" de "+totalTubes(cable)+" · sem traço/anel")+"</p>"+
+    '<p class="small dim" style="margin:4px 0 0">ABNT / ANATEL: <strong style="color:var(--text)">'+td.abntName+"</strong> ("+td.abntRole+') · TIA/EIA-598: <strong style="color:var(--text)">'+td.tiaName+"</strong></p>"+
     '<div class="tubefibers">'+fibers+"</div></div>";
 }
 function gradeHtml(){
@@ -464,13 +612,13 @@ function gradeHtml(){
   var cards="",tube,pos;
   for(tube=1;tube<=totalTubes(cable);tube++){
     var td=tubeInfo(tube,cable),dots="";
-    for(pos=1;pos<=12;pos++){
-      var fiber=(tube-1)*FPT+pos;
-      var color=pattern==="atual"?ATUAL[pos-1]:ANTIGO_FIBERS[pos-1];
-      dots+='<button type="button" class="mono" data-action="pick-go" data-fiber="'+fiber+'" aria-pressed="'+(fiber===sel)+'" aria-label="Fibra '+fiber+" do cabo "+cable+" FO, tubo "+pad(tube)+", "+pos+"ª posição, cor "+color+'" title="Fibra '+pad(fiber,3)+" · "+pos+"ª · "+color+'" style="background:'+COLOR_HEX[color]+";color:"+textOn(color)+'">'+pos+"</button>";
+    for(pos=1;pos<=fibersPerTube(cable);pos++){
+      var fiber=(tube-1)*fibersPerTube(cable)+pos;
+      var color=posColorName(pos,pattern),colorBase=posColorBase(pos,pattern);
+      dots+='<button type="button" class="mono" data-action="pick-go" data-fiber="'+fiber+'" aria-pressed="'+(fiber===sel)+'" aria-label="Fibra '+fiber+" do cabo "+cable+" FO, tubo "+pad(tube)+", "+pos+"ª posição, cor "+color+'" title="Fibra '+pad(fiber,3)+" · "+pos+"ª · "+color+'" style="background:'+COLOR_HEX[colorBase]+";color:"+textOn(color)+'">'+pos+"</button>";
     }
     cards+='<div class="gradecard'+(tube===selT?" sel":"")+'"><button type="button" class="gradehead" data-action="tube" data-tube="'+tube+'" aria-label="Selecionar tubo '+pad(tube)+", "+tubeColorName(td,pattern)+", fibras "+pad(td.rangeStart,3)+" a "+pad(td.rangeEnd,3)+'">'+
-      swatch(tubeBase(td,pattern),pattern==="atual"?td.atualMarker:null,26)+
+      swatch(tubeBase(td,pattern),tubeMarker(td,pattern),26)+
       '<span><span class="t1 mono">Tubo '+pad(tube)+'</span><span class="t2">'+tubeColorName(td,pattern)+'</span><span class="t2 mono">'+pad(td.rangeStart,3)+"–"+pad(td.rangeEnd,3)+"</span></span></button>"+
       '<div class="fiberdots">'+dots+"</div></div>";
   }
@@ -478,80 +626,102 @@ function gradeHtml(){
 }
 function viewCabo(){
   var cable=state.cable,pattern=state.pattern;
-  return "<section><h2>"+(cable===288?"Seção do cabo 288 FO — coroas 9 + 15":"Seção do cabo 144 FO — 12 tubos")+"</h2>"+
+  return "<section><h2>"+(cable===288?"Seção do cabo 288 FO — coroas 9 + 15":"Seção do cabo "+cable+" FO — "+totalTubes(cable)+(totalTubes(cable)===1?" tubo":" tubos"))+"</h2>"+
     '<p class="small dim" style="margin:0">Toque em um tubo. Cores no padrão '+patternLabel(pattern)+
-    (cable===288?"; anel tracejado = tubo com traço/anel (grupo de cores 2)":"; tubos 01–12 sem traço/anel")+
+    (cable===288?(pattern==="tia"?"; anel tracejado = tubo com traço/anel (grupo de cores 2)":"; P = piloto e D = direcional de cada coroa"):"; "+(totalTubes(cable)===1?"tubo único, sem traço/anel":"tubos 01–"+pad(totalTubes(cable))+" sem traço/anel"))+
     ". Diagrama esquemático de contagem: confira o piloto e o direcional no cabo real.</p>"+
-    diagramHtml()+tubeDetailHtml()+
-    '<h2 style="margin-top:32px">Grade dos '+totalTubes(cable)+" tubos × 12 fibras — cabo "+cable+" FO</h2>"+
+    '<div class="cabo-top"><div>'+diagramHtml()+(pattern==="abnt"?'<p class="small dim" style="text-align:center;margin:8px 0 0">'+(totalTubes(cable)===1?"P = piloto (Verde), único tubo do cabo — sem direcional nem tubo Branco.":"P = piloto (Verde) · D = direcional (Amarelo) · conte os tubos Branco a partir do P, no sentido do D ↻ (esquemático — confira no cabo real).")+"</p>":"")+"</div>"+tubeDetailHtml()+"</div>"+
+    '<h2 style="margin-top:32px">Grade dos '+totalTubes(cable)+" tubos × "+fibersPerTube(cable)+" fibras — cabo "+cable+" FO</h2>"+
     '<p class="small dim" style="margin:0">Toque em uma fibra para identificar. Posição e cor da fibra no padrão '+patternLabel(pattern)+":</p>"+
-    legend(pattern)+'<div class="grade">'+gradeHtml()+"</div></section>";
+    legend(pattern,cable)+'<div class="grade">'+gradeHtml()+"</div></section>";
 }
 function observationsHtml(){
   var cable=state.cable,items;
-  if(cable===144){
+  if(cable!==288){
+    var tubes=totalTubes(cable);
+    var tiaTubeColors=TIA.slice(0,tubes).join(", ");
+    var abntText=tubes===1
+      ?"tubo único 01 Verde (piloto), sem tubo direcional nem Branco."
+      :(tubes===2
+        ?"tubo 01 Verde (piloto) e tubo 02 Amarelo (direcional), sem tubo Branco."
+        :"tubo 01 Verde (piloto), tubo 02 Amarelo (direcional) e tubos 03–"+pad(tubes)+" Branco, identificados contando a partir do piloto no sentido do direcional — confira piloto e direcional no cabo real antes de contar.");
+    var fpt=fibersPerTube(cable);
+    var checks="fibra 1 = tubo 01, 1ª; fibra "+fpt+" = tubo 01, "+fpt+"ª"+(cable>fpt?"; fibra "+(fpt+1)+" = tubo 02, 1ª":"")+"; fibra "+cable+" = tubo "+pad(tubes)+", "+fpt+"ª.";
     items=[
-      "<strong>Construção:</strong> 12 tubos × 12 fibras = 144, seguindo a mesma sequência de cores dos tubos 01–12 e das fibras internas já usada no cabo 288 FO.",
-      "<strong>ABNT Atual / TIA-598:</strong> tubos 01–12 nas cores Azul, Laranja, Verde, Marrom, Cinza, Branco, Vermelho, Preto, Amarelo, Violeta, Rosa e Aqua, sem traço/anel.",
-      "<strong>ABNT Antigo (Telebrás):</strong> tubo 01 Verde (piloto), tubo 02 Amarelo (direcional) e tubos 03–12 Branco/Natural, identificados contando a partir do piloto no sentido do direcional — confira piloto e direcional no cabo real antes de contar.",
-      "<strong>Fórmula:</strong> tubo = parte inteira de (N − 1) ÷ 12 + 1; posição = resto de (N − 1) ÷ 12 + 1. Conferências: fibra 1 = tubo 01, 1ª; fibra 12 = tubo 01, 12ª; fibra 13 = tubo 02, 1ª; fibra 144 = tubo 12, 12ª."
+      "<strong>Construção:</strong> "+constructionLabel(cable)+" = "+cable+" FO."+(cable===12?" O 12 FO muda com o cabo/fabricante: <strong>1×12</strong> em campo/drop/tubo único; <strong>6×2</strong> nas linhas ABNT multitubo. Selecione acima a construção do seu cabo.":"")+(cable===24?" O 24 FO muda com o fabricante: <strong>4×6</strong> nas linhas ABNT multitubo; <strong>1×24</strong> em tubo central único/ASU, com cores 13–24 repetidas com anel/listra; também existe <strong>2×12</strong>. Selecione acima a construção do seu cabo.":"")+(cable===36?" O 36 FO muda com o fabricante: <strong>6×6</strong> nas linhas ABNT CFOA/CFOI da Furukawa/Lightera e da Prysmian Brasil; <strong>3×12</strong> nas linhas internacionais loose tube da CommScope e da Belden. Selecione acima a construção do seu cabo.":"")+((cable===48||cable===72||cable===96)?" Na regra ABNT multitubo, 48–288 FO usam unidades de 12 fibras por tubo.":""),
+      "<strong>ABNT / ANATEL:</strong> fibras na sequência brasileira Verde, Amarelo, Branco, Azul, Vermelho, Violeta, Marrom, Rosa, Preto, Cinza, Laranja, Aqua (Ato ANATEL nº 957/2018); tubos loose: "+abntText+" É o mesmo piloto/direcional do antigo padrão Telebrás, unificado aqui sem duplicar.",
+      "<strong>TIA/EIA-598:</strong> sequência internacional Azul, Laranja, Verde, Marrom, Cinza, Branco, Vermelho, Preto, Amarelo, Violeta, Rosa, Aqua em fibras e tubos; "+(tubes===1?"tubo 01 na cor ":"tubos 01–"+pad(tubes)+" nas cores ")+tiaTubeColors+", sem traço/anel.",
+      "<strong>Fórmula:</strong> tubo = parte inteira de (N − 1) ÷ "+fpt+" + 1; posição = resto de (N − 1) ÷ "+fpt+" + 1. Conferências: "+checks
     ];
   }else{
     items=[
-      "<strong>Coroas × grupos de cores:</strong> a construção física é 9 tubos na coroa interna + 15 na externa. O ciclo de cores do padrão atual é 12 + 12: tubos 01–12 sem traço e 13–24 repetindo as cores com traço longitudinal preto ou anéis. Por isso os tubos 10–12 estão na coroa externa, mas sem traço.",
-      "<strong>Tubo 20 (Preto):</strong> o marcador é traço/anel amarelo ou branco — a tabela não define qual dos dois; confira no cabo real.",
-      "<strong>Padrão antigo:</strong> fora o piloto (Verde) e o direcional (Amarelo) de cada coroa, os tubos são Branco/Natural e só se identificam contando a partir do piloto, no sentido do direcional.",
-      "<strong>Fitas marcadoras (binders):</strong> a tabela cita feixes de 12 tubos com binders, mas não mapeia cores nem agrupamento — por isso não são usados na identificação aqui.",
-      "<strong>Fórmula:</strong> tubo = parte inteira de (N − 1) ÷ 12 + 1; posição = resto de (N − 1) ÷ 12 + 1. Exemplo da tabela: fibra 215 = tubo 18, 11ª fibra."
+      "<strong>Coroas × grupos de cores:</strong> a construção física é 9 tubos na coroa interna + 15 na externa. No TIA/EIA-598, o ciclo de cores dos tubos é 12 + 12: tubos 01–12 sem traço e 13–24 repetindo as cores com traço longitudinal ou anéis; por isso os tubos 10–12 estão na coroa externa, mas sem traço.",
+      "<strong>ABNT / ANATEL:</strong> fibras na sequência brasileira Verde, Amarelo, Branco, Azul, Vermelho, Violeta, Marrom, Rosa, Preto, Cinza, Laranja, Aqua (Ato ANATEL nº 957/2018). Tubos loose: 01 Verde (piloto) e 02 Amarelo (direcional) na coroa interna; 10 Verde (piloto) e 11 Amarelo (direcional) na coroa externa; demais tubos Branco, inclusive 13–24, identificados contando a partir do piloto de cada coroa, no sentido do direcional. Não há marcador presumido nos tubos 13–24: anéis só se o fabricante aplicar — confira no cabo real. É o mesmo piloto/direcional do antigo padrão Telebrás, unificado aqui sem duplicar.",
+      "<strong>TIA/EIA-598:</strong> sequência internacional Azul, Laranja, Verde, Marrom, Cinza, Branco, Vermelho, Preto, Amarelo, Violeta, Rosa, Aqua em fibras e tubos; tubos 13–24 repetem as cores com traço/anel e o Preto repetido é o tubo 20, com traço/anel amarelo/branco conforme a tabela original; confira no cabo real.",
+      "<strong>Fitas marcadoras (binders):</strong> feixes de tubos podem vir com fitas marcadoras, mas sem mapeamento de cores elas não são usadas na identificação aqui.",
+      "<strong>Fórmula:</strong> tubo = parte inteira de (N − 1) ÷ 12 + 1; posição = resto de (N − 1) ÷ 12 + 1. Exemplo: fibra 215 = tubo 18, 11ª fibra (ABNT / ANATEL: tubo Branco da coroa externa, fibra Laranja; TIA/EIA-598: tubo Branco + traço preto, fibra Rosa)."
     ];
   }
-  return '<div class="card obs"><h3>Observações do padrão'+(cable===144?" — cabo 144 FO":" (conforme a tabela)")+"</h3><ul>"+
+  return '<div class="card obs"><h3>Observações do padrão'+(cable!==288?" — cabo "+cable+" FO":" (conforme a tabela)")+"</h3><ul>"+
     items.map(function(i){return "<li>"+i+"</li>";}).join("")+"</ul></div>";
+}
+function comparisonHtml(){
+  var fiberRows="",tubeRows="",i;
+  for(i=1;i<=12;i++){
+    fiberRows+='<tr><th scope="row" class="mono">'+i+'</th><td>'+swatch(ABNT[i-1],null,16)+ABNT[i-1]+'</td><td>'+swatch(TIA[i-1],null,16)+TIA[i-1]+'</td></tr>';
+    var abntTube=i===1?"Verde":i===2?"Amarelo":"Branco";
+    tubeRows+='<tr><th scope="row" class="mono">'+i+'</th><td>'+swatch(abntTube,null,16)+abntTube+(i===1?" (piloto)":i===2?" (direcional)":"")+'</td><td>'+swatch(TIA[i-1],null,16)+TIA[i-1]+'</td></tr>';
+  }
+  return '<h3 style="margin-top:24px">Comparação direta — ABNT / ANATEL × TIA/EIA-598</h3>'+
+    '<p class="small dim" style="margin:0">Sequência brasileira das fibras conforme o regulamento técnico da ANATEL, Ato nº 957/2018. Nos tubos loose, o ABNT / ANATEL usa piloto Verde, direcional Amarelo e demais Branco; no TIA/EIA-598, os tubos seguem a sequência internacional colorida. No cabo 288 FO, o ABNT / ANATEL tem piloto/direcional em cada coroa (tubos 01/02 e 10/11) e os tubos 13–24 são Branco contados na coroa externa, sem marcador presumido; no TIA/EIA-598, os tubos 13–24 repetem as cores com traço/anel.</p>'+
+    '<div class="grid2" style="margin-top:8px">'+
+    '<div class="card" style="margin-top:0"><table class="compare"><caption>Fibras 1–12</caption><thead><tr><th scope="col">Fibra</th><th scope="col">ABNT / ANATEL</th><th scope="col">TIA/EIA-598</th></tr></thead><tbody>'+fiberRows+'</tbody></table></div>'+
+    '<div class="card" style="margin-top:0"><table class="compare"><caption>Tubos loose 1–12</caption><thead><tr><th scope="col">Tubo</th><th scope="col">ABNT / ANATEL</th><th scope="col">TIA/EIA-598</th></tr></thead><tbody>'+tubeRows+'</tbody></table></div></div>';
 }
 function viewTabela(){
   var cable=state.cable,pattern=state.pattern,selT=state.selectedTube[cable];
   var rows="",tube;
   for(tube=1;tube<=totalTubes(cable);tube++){
     var td=tubeInfo(tube,cable);
-    rows+='<div class="masterrow'+(cable===288&&tube===10?" ext-start":"")+(tube===selT?" sel":"")+'">'+
-      '<span class="swcol">'+swatch(tubeBase(td,pattern),pattern==="atual"?td.atualMarker:null,30)+'<span class="mono">'+pad(tube)+"</span></span>"+
-      '<span class="grow"><span class="range mono">Fibras '+pad(td.rangeStart,3)+"–"+pad(td.rangeEnd,3)+'</span> <span class="meta">'+
-      (cable===288?"Coroa "+td.crown+" ("+td.crownPosition+"º de "+td.crownTotal+") · Grupo de cores "+td.colorGroup+(td.colorGroup===1?" (sem traço)":" (com traço/anel)")
-                  :"Tubo "+td.tube+" de 12 · sem traço/anel")+"</span>"+
-      '<span class="colors" style="display:block"><span class="'+(pattern==="atual"?"bold":"dim")+'">Atual: '+td.atualName+'</span> · <span class="'+(pattern==="antigo"?"bold":"dim")+'">Antigo: '+td.antigoName+"</span></span></span>"+
-      '<button type="button" class="verbtn" data-action="ver" data-tube="'+tube+'" aria-label="Ver tubo '+pad(tube)+' na seção do cabo">Ver</button></div>';
+    rows+='<tr class="'+(cable===288&&tube===10?"ext-start ":"")+(tube===selT?"sel":"")+'">'+
+      '<th scope="row"><span class="swcol">'+swatch(tubeBase(td,pattern),tubeMarker(td,pattern),30)+'<span class="mono">Tubo '+pad(tube)+"</span></span></th>"+
+      '<td><span class="range mono">Fibras '+pad(td.rangeStart,3)+"–"+pad(td.rangeEnd,3)+'</span> <span class="meta">'+
+      (cable===288?"Coroa "+td.crown+" ("+td.crownPosition+"º de "+td.crownTotal+")"+(pattern==="tia"?" · Grupo de cores "+td.colorGroup+(td.colorGroup===1?" (sem traço)":" (com traço/anel)"):" · "+td.abntRole)
+                  :"Tubo "+td.tube+" de "+totalTubes(cable)+" · sem traço/anel")+"</span>"+
+      '<span class="colors" style="display:block"><span class="'+(pattern==="abnt"?"bold":"dim")+'">ABNT / ANATEL: '+td.abntName+'</span> · <span class="'+(pattern==="tia"?"bold":"dim")+'">TIA/EIA-598: '+td.tiaName+"</span></span></td>"+
+      '<td><button type="button" class="verbtn" data-action="ver" data-tube="'+tube+'" aria-label="Ver tubo '+pad(tube)+' na seção do cabo">Ver</button></td></tr>';
   }
   return "<section><h2>Tabela mestra — cabo "+cable+" FO ("+totalTubes(cable)+" tubos)</h2>"+
     '<p class="small dim" style="margin:0">'+(cable===288
-      ?"Coroa física (9 + 15) e grupo de cores (12 + 12) são coisas diferentes: os tubos 10, 11 e 12 já estão na coroa externa, mas ainda são do grupo de cores 1 (sem traço)."
-      :"12 tubos × 12 fibras = 144, com a mesma sequência de cores dos tubos 01–12 do cabo 288 FO, sem traço/anel. No padrão antigo, piloto Verde, direcional Amarelo e demais tubos Branco/Natural por contagem a partir do piloto.")+"</p>"+
-    '<div class="master">'+rows+"</div>"+
-    '<h3 style="margin-top:24px">Cores das 12 fibras internas por posição</h3><div class="grid2" style="margin-top:8px">'+
-    ["atual","antigo"].map(function(p){
+      ?"Coroa física 9 + 15. No ABNT / ANATEL, piloto/direcional em cada coroa (01/02 e 10/11) e demais tubos Branco por contagem. No TIA/EIA-598, grupo de cores 12 + 12: os tubos 10, 11 e 12 já estão na coroa externa, mas ainda são do grupo 1 (sem traço)."
+      :constructionLabel(cable)+" = "+cable+" FO. "+(totalTubes(cable)===1?"No ABNT / ANATEL, o único tubo é o piloto Verde.":totalTubes(cable)===2?"No ABNT / ANATEL, piloto Verde e direcional Amarelo.":"No ABNT / ANATEL, piloto Verde, direcional Amarelo e demais tubos Branco por contagem a partir do piloto.")+" No TIA/EIA-598, tubos coloridos sem traço/anel neste cabo.")+"</p>"+
+    '<p style="margin:12px 0 0"><button type="button" class="primary" data-action="print">Imprimir tabela mestra</button></p><table class="master"><caption>Tubos, faixas de fibras e cores nos dois padrões — cabo '+cable+' FO</caption><thead><tr><th scope="col">Tubo</th><th scope="col">Faixa e cores</th><th scope="col"><span class="sr-only">Ação</span></th></tr></thead><tbody>'+rows+"</tbody></table>"+
+    '<h3 style="margin-top:24px">Cores das '+fibersPerTube(cable)+' fibras internas por posição</h3><div class="grid2" style="margin-top:8px">'+
+    PATTERNS.map(function(p){
       return '<div class="card" style="margin-top:0"><p class="small bold" style="margin:0">'+patternLabel(p)+"</p>"+legend(p)+"</div>";
-    }).join("")+"</div>"+observationsHtml()+"</section>";
+    }).join("")+"</div>"+comparisonHtml()+observationsHtml()+"</section>";
 }
 function savedRow(fiber,subtitle,action){
   var cable=state.cable,pattern=state.pattern;
   var f=fiberInfo(fiber,cable),td=f.tubeData;
   return '<div class="savedrow"><button type="button" class="savedmain" data-action="pick-go" data-fiber="'+fiber+'" aria-label="Identificar fibra '+fiber+" do cabo "+cable+" FO, tubo "+pad(f.tube)+", "+f.position+'ª posição">'+
-    '<span class="pair">'+swatch(tubeBase(td,pattern),pattern==="atual"?td.atualMarker:null,30)+swatch(fiberColor(f,pattern),null,30)+"</span>"+
+    '<span class="pair">'+swatch(tubeBase(td,pattern),tubeMarker(td,pattern),30)+swatch(fiberBase(f,pattern),null,30)+"</span>"+
     '<span><span class="l1 mono">Fibra '+pad(fiber,3)+"<span>cabo "+cable+" FO · Tubo "+pad(f.tube)+" · "+f.position+"ª</span></span>"+
     '<span class="l2">Tubo '+tubeColorName(td,pattern)+" · Fibra "+fiberColor(f,pattern)+(subtitle?" · "+subtitle:"")+"</span></span></button>"+
     (action?'<button type="button" class="removebtn" data-action="fav-remove" data-fiber="'+fiber+'" aria-label="Remover fibra '+fiber+" do cabo "+cable+' FO dos favoritos">Remover</button>':"")+"</div>";
 }
 function viewSalvos(){
   var cable=state.cable;
-  var favs=state.saved[String(cable)].favorites.slice().sort(function(a,b){return a-b;});
-  var hist=state.saved[String(cable)].history;
-  var html="<section><h2>Favoritos — cabo "+cable+" FO</h2>";
+  var favs=state.saved[savedKey(cable)].favorites.slice().sort(function(a,b){return a-b;});
+  var hist=state.saved[savedKey(cable)].history;
+  var html="<section><h2>Favoritos — cabo "+cable+" FO"+constructionSuffix(cable)+"</h2>";
   html+=favs.length===0
-    ?'<p class="small dim">Nenhuma fibra do cabo '+cable+" FO favoritada. Toque na estrela do resultado para salvar uma fibra aqui. Os favoritos do outro cabo ficam guardados separados, neste navegador.</p>"
+    ?'<p class="small dim">Nenhuma fibra do cabo '+cable+" FO favoritada. Toque na estrela do resultado para salvar uma fibra aqui. Os favoritos dos outros cabos ficam guardados separados, neste navegador.</p>"
     :favs.map(function(f){return savedRow(f,"",true);}).join("");
-  html+='<div class="histhead"><h2>Histórico de consultas — cabo '+cable+" FO</h2>"+
-    (hist.length?'<button type="button" class="removebtn" data-action="clear-history" aria-label="Limpar histórico do cabo '+cable+' FO">Limpar histórico</button>':"")+"</div>";
+  html+='<div class="histhead"><h2>Histórico de consultas — cabo '+cable+" FO"+constructionSuffix(cable)+"</h2>"+
+    (hist.length?'<button type="button" class="removebtn" data-action="clear-history" aria-label="Limpar histórico do cabo '+cable+' FO">'+(state.clearArmed?"Toque de novo para limpar":"Limpar histórico")+'</button>':"")+"</div>";
   html+=hist.length===0
-    ?'<p class="small dim">Nenhuma consulta do cabo '+cable+" FO ainda. As fibras que você identificar neste cabo aparecem aqui, sem misturar com o outro cabo.</p>"
+    ?'<p class="small dim">Nenhuma consulta do cabo '+cable+" FO ainda. As fibras que você identificar neste cabo aparecem aqui, sem misturar com os outros cabos.</p>"
     :hist.map(function(h){
         var d=new Date(h.at);
         var sub=isNaN(d)?"":d.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
@@ -562,14 +732,35 @@ function viewSalvos(){
 </script>
 <script>
 "use strict";
+function focusKey(el){
+  if(!el||el===document.body)return null;
+  if(el.id)return "#"+el.id;
+  var a=el.getAttribute&&el.getAttribute("data-action");
+  if(!a)return null;
+  var sel='[data-action="'+a+'"]';
+  ["data-cable","data-construction","data-pattern","data-tab","data-mode","data-fiber","data-tube"].forEach(function(k){
+    var val=el.getAttribute(k);if(val!==null)sel+="["+k+'="'+val+'"]';
+  });
+  return sel;
+}
 function render(){
+  var fk=focusKey(document.activeElement);
   renderHeader();
   var v=document.getElementById("view");
-  if(state.tab==="identificar")v.innerHTML="<section>"+searchCard()+resultCard()+"</section>";
+  v.setAttribute("role","tabpanel");
+  v.setAttribute("aria-labelledby","tab-"+state.tab);
+  if(state.tab==="identificar")v.innerHTML='<section class="layout-identificar"><div>'+searchCard()+"</div>"+resultCard()+"</section>";
   else if(state.tab==="cabo")v.innerHTML=viewCabo();
   else if(state.tab==="tabela")v.innerHTML=viewTabela();
   else v.innerHTML=viewSalvos();
   bindView();
+  persistWork();
+  var lr=document.getElementById("liveRegion");
+  if(lr&&state.tab==="identificar"){
+    var info=fiberInfo(state.selected[state.cable],state.cable);
+    lr.textContent="Fibra "+info.fiber+" do cabo "+state.cable+" FO"+(constructionOf(state.cable)?" construção "+constructionOf(state.cable).replace("x","×"):"")+": tubo "+pad(info.tube)+", "+info.position+"ª posição. Tubo "+tubeColorName(info.tubeData,state.pattern)+", fibra "+fiberColor(info,state.pattern)+", padrão "+patternLabel(state.pattern)+".";
+  }
+  if(fk){var target=document.querySelector(fk);if(target&&document.activeElement!==target)target.focus({preventScroll:true});}
 }
 function bindView(){
   var nf=document.getElementById("numForm");
@@ -577,7 +768,7 @@ function bindView(){
     e.preventDefault();
     var raw=document.getElementById("fiberNumber").value.trim();
     state.numberInput=raw;
-    var n=Number(raw);
+    var n=/^\d+$/.test(raw)?Number(raw):NaN;
     if(!Number.isInteger(n)||n<1||n>state.cable){
       state.inputError="Digite um número de fibra entre 1 e "+state.cable+" (cabo "+state.cable+" FO).";
       render();
@@ -591,19 +782,20 @@ function bindView(){
   if(tf){
     document.getElementById("tubeSel").addEventListener("change",function(e){state.tubeSel=Number(e.target.value);render();});
     document.getElementById("posSel").addEventListener("change",function(e){state.posSel=Number(e.target.value);render();});
-    tf.addEventListener("submit",function(e){e.preventDefault();selectFiber((state.tubeSel-1)*FPT+state.posSel);});
+    tf.addEventListener("submit",function(e){e.preventDefault();selectFiber((state.tubeSel-1)*fibersPerTube(state.cable)+state.posSel);});
   }
   var ct=document.getElementById("colorTube");
-  if(ct)ct.addEventListener("change",function(e){state.colorTube=e.target.value;render();});
+  if(ct)ct.addEventListener("change",function(e){state.colorTube=e.target.value;state.showAllColors=false;render();});
   var cf=document.getElementById("colorFiber");
-  if(cf)cf.addEventListener("change",function(e){state.colorFiber=e.target.value;render();});
+  if(cf)cf.addEventListener("change",function(e){state.colorFiber=e.target.value;state.showAllColors=false;render();});
   var cm=document.getElementById("colorMarker");
-  if(cm)cm.addEventListener("change",function(e){state.colorMarker=e.target.value;render();});
+  if(cm)cm.addEventListener("change",function(e){state.colorMarker=e.target.value;state.showAllColors=false;render();});
 }
 document.addEventListener("click",function(e){
   var el=e.target.closest?e.target.closest("[data-action]"):null;
   if(el){
     var a=el.getAttribute("data-action");
+    if(a!=="clear-history")state.clearArmed=false;
     if(a==="cable"){
       var next=Number(el.getAttribute("data-cable"));
       if(next!==state.cable){
@@ -615,9 +807,21 @@ document.addEventListener("click",function(e){
       }
       return;
     }
+    if(a==="construction"){
+      var nc=el.getAttribute("data-construction"),cc=state.cable;
+      if(CONSTRUCTIONS[cc]&&CONSTRUCTIONS[cc].indexOf(nc)>=0&&nc!==constructions[cc]){
+        constructions[cc]=nc;state.constructions=constructions;
+        state.colorTube="";state.colorFiber="";state.showAllColors=false;state.inputError="";
+        var fi=fiberInfo(state.selected[cc],cc);
+        state.selectedTube[cc]=fi.tube;state.tubeSel=fi.tube;state.posSel=fi.position;
+        try{history.replaceState(null,"",hashFor(cc,state.selected[cc]));}catch(e){}
+        render();
+      }
+      return;
+    }
     if(a==="pattern"){
       var p=el.getAttribute("data-pattern");
-      if(p!==state.pattern){state.pattern=p;state.colorTube="";state.colorFiber="";state.colorMarker="qualquer";render();}
+      if(PATTERNS.indexOf(p)>=0&&p!==state.pattern){state.pattern=p;state.colorTube="";state.colorFiber="";state.colorMarker="qualquer";try{history.replaceState(null,"",hashFor(state.cable,state.selected[state.cable]));}catch(e){}render();}
       return;
     }
     if(a==="tab"){state.tab=el.getAttribute("data-tab");render();return;}
@@ -628,28 +832,56 @@ document.addEventListener("click",function(e){
     if(a==="next"){selectFiber(state.selected[state.cable]+1);return;}
     if(a==="fav"){
       var fiber=state.selected[state.cable];
-      var favs=state.saved[String(state.cable)].favorites;
+      var favs=state.saved[savedKey(state.cable)].favorites;
       var i=favs.indexOf(fiber);
       if(i>=0)favs.splice(i,1);else favs.push(fiber);
       persist();render();return;
     }
     if(a==="fav-remove"){
       var f2=Number(el.getAttribute("data-fiber"));
-      var list=state.saved[String(state.cable)].favorites;
+      var list=state.saved[savedKey(state.cable)].favorites;
       var j=list.indexOf(f2);if(j>=0)list.splice(j,1);
       persist();render();return;
     }
     if(a==="tube"){state.selectedTube[state.cable]=Number(el.getAttribute("data-tube"));render();return;}
     if(a==="ver"){state.selectedTube[state.cable]=Number(el.getAttribute("data-tube"));state.tab="cabo";render();window.scrollTo(0,0);return;}
-    if(a==="clear-history"){state.saved[String(state.cable)].history=[];persist();render();return;}
+    if(a==="clear-history"){
+      if(!state.clearArmed){state.clearArmed=true;render();setTimeout(function(){if(state.clearArmed){state.clearArmed=false;render();}},5000);return;}
+      state.clearArmed=false;state.saved[savedKey(state.cable)].history=[];persist();render();return;
+    }
+    if(a==="show-all-colors"){state.showAllColors=true;render();return;}
+    if(a==="print"){window.print();return;}
+    if(a==="copy"){
+      var info=fiberInfo(state.selected[state.cable],state.cable);
+      var txt="Fibra "+pad(info.fiber,3)+" · cabo "+state.cable+" FO"+constructionSuffix(state.cable)+" · Tubo "+pad(info.tube)+" ("+tubeColorName(info.tubeData,state.pattern)+") · "+info.position+"ª posição · fibra "+fiberColor(info,state.pattern)+" · "+patternLabel(state.pattern)+"\n"+location.origin+location.pathname+hashFor(state.cable,info.fiber);
+      var done=function(){state.copied=true;render();setTimeout(function(){state.copied=false;render();},2500);};
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,done);
+      else{var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}ta.remove();done();}
+      return;
+    }
   }
   if(e.target.closest&&e.target.closest("#resetBtn")){
-    if(!state.resetArmed){state.resetArmed=true;renderHeader();return;}
-    try{localStorage.removeItem(STORE_KEY);}catch(err){}
-    state=freshState(emptySaved());
+    if(!state.resetArmed){state.resetArmed=true;renderHeader();setTimeout(function(){if(state.resetArmed){state.resetArmed=false;renderHeader();}},5000);return;}
+    try{localStorage.removeItem(STORE_KEY);localStorage.removeItem(STATE_KEY);}catch(err){}
+    constructions={12:"1x12",24:"4x6",36:"6x6"};state=freshState(emptySaved());
     render();window.scrollTo(0,0);
   }
 });
+document.addEventListener("keydown",function(e){
+  var tab=e.target.closest?e.target.closest('[role="tab"]'):null;
+  if(!tab)return;
+  var tabs=Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var i=tabs.indexOf(tab),next=null;
+  if(e.key==="ArrowRight")next=tabs[(i+1)%tabs.length];
+  else if(e.key==="ArrowLeft")next=tabs[(i-1+tabs.length)%tabs.length];
+  else if(e.key==="Home")next=tabs[0];
+  else if(e.key==="End")next=tabs[tabs.length-1];
+  if(next){e.preventDefault();state.tab=next.getAttribute("data-tab");render();var t=document.getElementById("tab-"+state.tab);if(t)t.focus();}
+});
+window.addEventListener("hashchange",function(){if(applyHash(state))render();});
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+  window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});
+}
 render();
 </script>
 </body>
